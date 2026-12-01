@@ -35,7 +35,7 @@ export const siteConfig = {
     /** Zoom (or live) join link. Empty = reminder emails say the link is coming. */
     meetingUrl: "",
     /** Short invite video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
-    videoUrl: "",
+    videoUrl: "https://www.youtube-nocookie.com/embed/CkqLrYHbhOc?rel=0&modestbranding=1&playsinline=1",
     /** Brevo contact list name for this workshop (created automatically if missing). */
     brevoListName: "ندوة 10 ديسمبر 2026",
     /** Sender shown on emails. Must be a verified sender/domain in Brevo. */
