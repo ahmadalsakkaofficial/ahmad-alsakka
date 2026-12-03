@@ -48,6 +48,15 @@ function WorkshopThankYou() {
       href: cal,
       cta: "ضيفها للتقويم",
     },
+    ...(w.whatsappGroupUrl
+      ? [
+          {
+            t: "ادخل جروب الندوة عالواتساب",
+            d: "هون بينزل رابط الندوة والتذكير قبلها. الجروب للإعلانات بس، يعني ما رح يزعجك",
+            group: w.whatsappGroupUrl,
+          },
+        ]
+      : []),
     {
       t: "جهّز سؤال واحد",
       d: "أكتر سؤال بيسألوك ياه عملاءك أو مرضاك، رح نشتغل عليه بالندوة",
@@ -58,7 +67,7 @@ function WorkshopThankYou() {
       <div className="mx-auto w-full max-w-2xl">
         <p className="text-base font-semibold text-bronze">تم التسجيل</p>
         <h1 className="mt-4 text-4xl leading-[1.4] font-bold sm:text-6xl">مكانك محجوز</h1>
-        <p className="mt-5 text-lg leading-[1.9] text-cream/75">باقي 3 شغلات صغيرة مشان ما تفوتك الندوة</p>
+        <p className="mt-5 text-lg leading-[1.9] text-cream/75">باقي {steps.length} شغلات صغيرة مشان ما تفوتك الندوة</p>
 
         <ol className="mt-10 space-y-4">
           {steps.map((s, i) => (
@@ -66,7 +75,14 @@ function WorkshopThankYou() {
               <span className="font-latin text-sm font-semibold tracking-[0.2em] text-bronze">0{i + 1}</span>
               <h2 className="mt-2 text-xl font-bold">{s.t}</h2>
               <p className="mt-2 text-base leading-[1.8] text-cream/70">{s.d}</p>
-              {s.href && (
+              {"group" in s && s.group && (
+                <div className="mt-4">
+                  <a href={s.group} target="_blank" rel="noopener noreferrer" className={`btn-shine ${calBtn} bg-[#25D366] text-[#070707]`}>
+                    ادخل الجروب
+                  </a>
+                </div>
+              )}
+              {"href" in s && s.href && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className={`btn-shine ${calBtn} bg-bronze text-[#070707]`}>
                     Google Calendar

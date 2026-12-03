@@ -31,7 +31,9 @@ export const siteConfig = {
     /** ISO start time for the calendar button on the thank-you page, e.g. "2026-12-12T17:00:00Z". */
     startIso: "2026-12-10T17:00:00Z",
     /** Ahmad's WhatsApp number in international format without +, for the "save my number" button. */
-    whatsappNumber: "",
+    whatsappNumber: "16475612817",
+    /** WhatsApp group for registrants (reminders + live link). Empty = hide the join step. */
+    whatsappGroupUrl: "https://chat.whatsapp.com/Eo7nQA5gAx561ZPo1scm3p",
     /** Zoom (or live) join link. Empty = reminder emails say the link is coming. */
     meetingUrl: "",
     /** Short invite video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
