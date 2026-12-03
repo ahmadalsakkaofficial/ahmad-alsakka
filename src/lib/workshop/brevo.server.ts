@@ -69,7 +69,7 @@ export async function sendWorkshopConfirmation(p: { name: string; email: string 
 </div>
 ${w.whatsappGroupUrl ? `<div style="background:#e9fbef;border:2px solid #25D366;border-radius:14px;padding:16px;margin:0 0 18px;text-align:center">
 <p style="margin:0 0 6px;font-weight:bold;font-size:17px">أهم شي هلّق: ادخل جروب الواتساب</p>
-<p style="margin:0 0 12px">رابط الندوة والتذكير بينزلوا بالجروب. الجروب للإعلانات بس، بلا دردشة.</p>
+<p style="margin:0 0 12px">رابط الندوة والتذكير بينزلوا بالجروب. للإعلانات بس، بلا دردشة، ورقمك ما بيبين لحدا.</p>
 <a href="${w.whatsappGroupUrl}" style="background:#25D366;color:#070707;text-decoration:none;font-weight:bold;padding:13px 26px;border-radius:12px;display:inline-block">ادخل جروب الندوة</a>
 </div>` : ""}
 <p style="margin:0 0 14px">ورابط الدخول كمان رح يوصلك عالإيميل قبل الندوة بيوم، ومرة تانية قبلها بساعة. إذا ما لقيته شيّك عالـ Spam أو Promotions.</p>

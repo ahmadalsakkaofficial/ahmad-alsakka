@@ -75,7 +75,7 @@ function WorkshopThankYou() {
             >
               ادخل جروب الندوة
             </a>
-            <p className="mt-3 text-sm text-cream/60">الجروب للإعلانات بس، أنا بنزّل فيه وإنت بتقرا، بلا دردشة ولا إزعاج</p>
+            <p className="mt-3 text-sm text-cream/60">للإعلانات بس، أنا بنزّل وإنت بتقرا. بلا دردشة ولا إزعاج، ورقمك ما بيبين لحدا</p>
           </section>
         )}
 
