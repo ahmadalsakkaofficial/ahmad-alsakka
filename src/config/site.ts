@@ -33,7 +33,7 @@ export const siteConfig = {
     /** Ahmad's WhatsApp number in international format without +, for the "save my number" button. */
     whatsappNumber: "16475612817",
     /** WhatsApp group for registrants (reminders + live link). Empty = hide the join step. */
-    whatsappGroupUrl: "https://chat.whatsapp.com/Eo7nQA5gAx561ZPo1scm3p",
+    whatsappGroupUrl: "https://chat.whatsapp.com/FLOwYmwHyi29LMKAEHvg8u",
     /** Zoom (or live) join link. Empty = reminder emails say the link is coming. */
     meetingUrl: "",
     /** Short invite video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
