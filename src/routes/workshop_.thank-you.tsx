@@ -48,15 +48,6 @@ function WorkshopThankYou() {
       href: cal,
       cta: "ضيفها للتقويم",
     },
-    ...(w.whatsappGroupUrl
-      ? [
-          {
-            t: "ادخل جروب الندوة عالواتساب",
-            d: "هون بينزل رابط الندوة والتذكير قبلها. الجروب للإعلانات بس، يعني ما رح يزعجك",
-            group: w.whatsappGroupUrl,
-          },
-        ]
-      : []),
     {
       t: "جهّز سؤال واحد",
       d: "أكتر سؤال بيسألوك ياه عملاءك أو مرضاك، رح نشتغل عليه بالندوة",
@@ -67,22 +58,35 @@ function WorkshopThankYou() {
       <div className="mx-auto w-full max-w-2xl">
         <p className="text-base font-semibold text-bronze">تم التسجيل</p>
         <h1 className="mt-4 text-4xl leading-[1.4] font-bold sm:text-6xl">مكانك محجوز</h1>
-        <p className="mt-5 text-lg leading-[1.9] text-cream/75">باقي {steps.length} شغلات صغيرة مشان ما تفوتك الندوة</p>
+        <p className="mt-5 text-lg leading-[1.9] text-cream/75">أهم شي هلّق: ادخل جروب الواتساب</p>
 
-        <ol className="mt-10 space-y-4">
+        {w.whatsappGroupUrl && (
+          <section className="mt-8 rounded-[22px] border-2 border-[#25D366] bg-[#25D366]/[0.08] p-7 text-center">
+            <p className="text-base font-semibold text-[#25D366]">خطوة واحدة ومهمة</p>
+            <h2 className="mt-2 text-2xl leading-[1.5] font-bold sm:text-3xl">رابط الندوة رح ينزل بجروب الواتساب</h2>
+            <p className="mx-auto mt-3 max-w-lg text-lg leading-[1.9] text-cream/80">
+              الإيميل كتير مرات بيروح عالـ Spam، الواتساب ما بيضيع. بالجروب بينزل الرابط والتذكير قبل الندوة بيوم وبساعة
+            </p>
+            <a
+              href={w.whatsappGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine focus-ring mt-6 inline-flex w-full items-center justify-center rounded-[14px] bg-[#25D366] px-8 py-4 text-xl font-bold text-[#070707] sm:w-auto"
+            >
+              ادخل جروب الندوة
+            </a>
+            <p className="mt-3 text-sm text-cream/60">الجروب للإعلانات بس، أنا بنزّل فيه وإنت بتقرا، بلا دردشة ولا إزعاج</p>
+          </section>
+        )}
+
+        <p className="mt-12 text-lg font-semibold text-cream/75">وبعدها</p>
+        <ol className="mt-4 space-y-4">
           {steps.map((s, i) => (
             <li key={s.t} className="glow-card rounded-[18px] border border-cream/15 bg-cream/[0.04] p-6">
               <span className="font-latin text-sm font-semibold tracking-[0.2em] text-bronze">0{i + 1}</span>
               <h2 className="mt-2 text-xl font-bold">{s.t}</h2>
               <p className="mt-2 text-base leading-[1.8] text-cream/70">{s.d}</p>
-              {"group" in s && s.group && (
-                <div className="mt-4">
-                  <a href={s.group} target="_blank" rel="noopener noreferrer" className={`btn-shine ${calBtn} bg-[#25D366] text-[#070707]`}>
-                    ادخل الجروب
-                  </a>
-                </div>
-              )}
-              {"href" in s && s.href && (
+              {s.href && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className={`btn-shine ${calBtn} bg-bronze text-[#070707]`}>
                     Google Calendar

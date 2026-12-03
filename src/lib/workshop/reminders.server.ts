@@ -24,6 +24,7 @@ function content(kind: Kind): { subject: string; html: string } {
 ${timesHtml}
 ${link ? btn(link, "رابط الدخول للندوة") + `<p style="margin:0 0 14px">احفظ الرابط، ورح ابعتلك ياه مرة تانية قبل الندوة بساعة.</p>` : `<p style="margin:0 0 14px">رابط الدخول بيوصلك عالإيميل بكرا قبل الندوة بساعة.</p>`}
 ${workshopCalendarUrl() ? `<p style="margin:0 0 14px">إذا لسا ما حطيتها بالكالندر، <a href="${workshopCalendarUrl()}" style="color:#b7841f">حطّها من هون</a>.</p>` : ""}
+${w.whatsappGroupUrl ? `<p style="margin:0 0 14px">لسا ما دخلت جروب الواتساب؟ رابط الندوة بينزل فيه كمان: <a href="${w.whatsappGroupUrl}" style="color:#1a9e4a;font-weight:bold">ادخل الجروب</a></p>` : ""}
 <p style="margin:0 0 14px">وجهّز سؤال واحد: <strong>شو أكتر سؤال بيسألوك ياه عملاءك أو مرضاك؟</strong> رح نشتغل عليه باللايف.</p>
 <p style="margin:0">بشوفك بكرا،<br>أحمد</p>`),
     };
