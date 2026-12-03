@@ -123,10 +123,10 @@ export function ProgramLanding() {
         <div className="relative mx-auto grid w-full max-w-6xl items-end gap-8 lg:grid-cols-[1.15fr_1fr]">
           <div className="pb-6 lg:pb-16">
             <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
-              برنامج لايف · {p.datesLabel}
+              برنامج لايف 14 يوم · {p.datesLabel}
             </p>
             <h1 className="mt-6 text-[2.4rem] leading-[1.35] font-bold text-cream sm:text-[3.8rem] sm:leading-[1.25]">
-              <mark className="rounded-[10px] bg-bronze px-2 text-[var(--ws-bg)]">14 يوم</mark> لتنعرف
+              <mark className="rounded-[10px] bg-bronze px-2 text-[var(--ws-bg)]">خبرتك</mark> أونلاين
             </h1>
             <p className="mt-5 text-xl leading-[1.7] text-cream/85 sm:text-2xl">
               منطبّق الأنظمة السبعة مع بعض، نظام نظام، لحتى الناس تعرف شو بتعمل وليش إنت. وبيخلص قبل راس السنة، لتفوت 2027 جاهز

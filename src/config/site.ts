@@ -45,7 +45,7 @@ export const siteConfig = {
     replyToEmail: "ahmad.skaa@gmail.com",
   },
   program: {
-    name: "14 يوم لتنعرف",
+    name: "خبرتك أونلاين",
     nameEn: "14 Days to Get Known",
     datesLabel: "من 13 لـ 26 ديسمبر",
     price: "197",
