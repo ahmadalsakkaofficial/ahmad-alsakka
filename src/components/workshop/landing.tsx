@@ -303,7 +303,7 @@ export function WorkshopLanding() {
       {/* Hero */}
       <section className="relative px-5 pt-10 pb-6 sm:px-8 sm:pt-14">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-8 lg:grid-cols-[1.15fr_1fr]">
+        <div className={`relative mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[1.15fr_1fr] ${w.videoUrl ? "items-start" : "items-end"}`}>
           <div className="pb-6 lg:pb-16">
             <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
               لأصحاب الخبرة: دكاترة، محامين، مستشارين، أصحاب شركات… وموظفين كمان
@@ -329,7 +329,7 @@ export function WorkshopLanding() {
           </div>
 
           {w.videoUrl ? (
-            <div className="glow-card glow-card--always relative overflow-hidden rounded-[22px] border border-bronze/40 bg-black shadow-[0_30px_80px_-30px_rgba(var(--acc),0.6)]">
+            <div className="glow-card glow-card--always relative overflow-hidden rounded-[22px] border border-bronze/40 bg-black shadow-[0_30px_80px_-30px_rgba(var(--acc),0.6)] lg:sticky lg:top-8 lg:mt-12">
               {(w.videoUrl as string).endsWith(".mp4") ? (
                 <video src={w.videoUrl} controls playsInline poster="/images/ahmad-cutout.webp" className="aspect-video w-full" />
               ) : (
