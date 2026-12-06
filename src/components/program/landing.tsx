@@ -16,7 +16,7 @@ const days = [
   { d: "13 و14", t: "ماكينة الاستمرار", out: "خطة بسيطة حتى ما يوقف المحتوى أول ما ينضغط شغلك" },
 ];
 
-const outcomes = ["جملتك: مين إنت وليش إنت", "أفكار لشهر كامل", "سكربتات جاهزة", "يوم تصوير خلّصته", "حساب بيحكي عنك"];
+const outcomes = ["جملتك: مين إنت وليش يختاروك إنت", "أفكار لشهر كامل", "سكربتات جاهزة", "يوم تصوير خلّصته", "حساب بيحكي عنك"];
 
 /** Value stack. Values are anchored on Ahmad's real prices ($120/hour session, $3,000/month service). */
 const stackCore = [
@@ -129,7 +129,7 @@ export function ProgramLanding() {
               <mark className="rounded-[10px] bg-bronze px-2 text-[var(--ws-bg)]">خبرتك</mark> أونلاين
             </h1>
             <p className="mt-5 text-xl leading-[1.7] text-cream/85 sm:text-2xl">
-              منطبّق الأنظمة السبعة مع بعض، نظام نظام، لحتى الناس تعرف شو بتعمل وليش إنت. وبيخلص قبل راس السنة، لتفوت 2027 جاهز
+              منطبّق الأنظمة السبعة مع بعض، نظام نظام، لحتى الناس تعرف شو بتعمل وليش يختاروك إنت. وبيخلص قبل راس السنة، لتفوت 2027 جاهز
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {outcomes.map((o) => (

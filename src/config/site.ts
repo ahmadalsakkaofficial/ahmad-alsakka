@@ -24,7 +24,7 @@ export const siteConfig = {
     /** Internal key saved with each registration. Change it for every new workshop. */
     key: "workshop-2026-12-10",
     title: "ليش الأقل خبرة منك معروف أكتر؟",
-    subtitle: "والأنظمة السبعة اللي بتخلي الناس تعرف شو بتعمل وليش انت",
+    subtitle: "والأنظمة السبعة اللي بتخلي الناس تعرف شو بتعمل وليش يختاروك انت",
     /** Fill both when the date is decided, e.g. "السبت 12 كانون الأول" and "8 المسا بتوقيت السعودية". Empty = "الموعد بينعلن قريب". */
     dateLabel: "الخميس 10 ديسمبر",
     timeLabel: "8 م بتوقيت السعودية · 9 م بتوقيت الإمارات",
