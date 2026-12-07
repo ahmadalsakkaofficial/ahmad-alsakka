@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { siteConfig } from "@/config/site";
 import { trackMetaEvent } from "@/lib/authority-engine/analytics";
@@ -20,20 +20,34 @@ export const Route = createFileRoute("/program_/thank-you")({
 function ProgramThankYou() {
   const { session_id } = Route.useSearch();
 
+  const [email, setEmail] = useState("");
+
   useEffect(() => {
+    let cancelled = false;
     // Count each payment once: Stripe adds session_id to the redirect, and a reload must not count again.
     const key = `purchase:${session_id ?? "no-session"}`;
-    try {
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, "1");
-    } catch {
-      /* storage blocked: still send once for this page view */
-    }
-    trackMetaEvent(
-      "Purchase",
-      { content_name: "program-14-days", value: Number(p.price), currency: "USD" },
-      session_id,
-    );
+    const send = (value: number) => {
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, "1");
+      } catch {
+        /* storage blocked: still send once for this page view */
+      }
+      trackMetaEvent("Purchase", { content_name: "program-14-days", value, currency: "USD" }, session_id);
+    };
+    if (!session_id) return;
+    fetch(`/api/checkout?session_id=${encodeURIComponent(session_id)}`)
+      .then((r) => r.json() as Promise<{ status?: string; email?: string; amount?: number }>)
+      .then((d) => {
+        if (cancelled) return;
+        if (d.email) setEmail(d.email);
+        // "unknown" means the server can't check (keys not set yet): trust the redirect.
+        if (d.status === "complete" || d.status === "unknown") send(d.amount || Number(p.price));
+      })
+      .catch(() => !cancelled && send(Number(p.price)));
+    return () => {
+      cancelled = true;
+    };
   }, [session_id]);
 
   const steps = [
@@ -43,7 +57,7 @@ function ProgramThankYou() {
     },
     {
       t: "اكتب الإيميل يلي دفعت فيه",
-      d: "بيسألك سؤال واحد. اكتب نفس الإيميل يلي استعملته بالدفع، لحتى أعرفك وأقبلك بسرعة",
+      d: email ? `بيسألك سؤال واحد. اكتب ${email} لحتى أعرفك وأقبلك بسرعة` : "بيسألك سؤال واحد. اكتب نفس الإيميل يلي استعملته بالدفع، لحتى أعرفك وأقبلك بسرعة",
     },
     {
       t: `البرنامج بيبلّش ${p.datesLabel}`,

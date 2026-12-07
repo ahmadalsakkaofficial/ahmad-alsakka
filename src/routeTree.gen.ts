@@ -9,53 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WorkshopDoticsRouteImport } from './routes/workshop[.]ics'
-import { Route as WorkshopRouteImport } from './routes/workshop'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ProgramRouteImport } from './routes/program'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as AuthorityEngineRouteImport } from './routes/authority-engine'
-import { Route as AuditRouteImport } from './routes/audit'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkshopThankYouRouteImport } from './routes/workshop_.thank-you'
-import { Route as ProgramThankYouRouteImport } from './routes/program_.thank-you'
-import { Route as AuthorityEngineThankYouRouteImport } from './routes/authority-engine_.thank-you'
+import { Route as AuditRouteImport } from './routes/audit'
+import { Route as AuthorityEngineRouteImport } from './routes/authority-engine'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProgramRouteImport } from './routes/program'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WorkshopRouteImport } from './routes/workshop'
+import { Route as WorkshopDoticsRouteImport } from './routes/workshop[.]ics'
+import { Route as ApiCheckoutRouteImport } from './routes/api.checkout'
 import { Route as ApiWorkshopTickRouteImport } from './routes/api.workshop-tick'
+import { Route as AuthorityEngineThankYouRouteImport } from './routes/authority-engine_.thank-you'
+import { Route as ProgramThankYouRouteImport } from './routes/program_.thank-you'
+import { Route as WorkshopThankYouRouteImport } from './routes/workshop_.thank-you'
 
-const WorkshopDoticsRoute = WorkshopDoticsRouteImport.update({
-  id: '/workshop.ics',
-  path: '/workshop.ics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkshopRoute = WorkshopRouteImport.update({
-  id: '/workshop',
-  path: '/workshop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProgramRoute = ProgramRouteImport.update({
-  id: '/program',
-  path: '/program',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthorityEngineRoute = AuthorityEngineRouteImport.update({
-  id: '/authority-engine',
-  path: '/authority-engine',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuditRoute = AuditRouteImport.update({
@@ -63,19 +34,49 @@ const AuditRoute = AuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthorityEngineRoute = AuthorityEngineRouteImport.update({
+  id: '/authority-engine',
+  path: '/authority-engine',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkshopThankYouRoute = WorkshopThankYouRouteImport.update({
-  id: '/workshop_/thank-you',
-  path: '/workshop/thank-you',
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProgramThankYouRoute = ProgramThankYouRouteImport.update({
-  id: '/program_/thank-you',
-  path: '/program/thank-you',
+const ProgramRoute = ProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopRoute = WorkshopRouteImport.update({
+  id: '/workshop',
+  path: '/workshop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopDoticsRoute = WorkshopDoticsRouteImport.update({
+  id: '/workshop.ics',
+  path: '/workshop.ics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
+  id: '/api/checkout',
+  path: '/api/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWorkshopTickRoute = ApiWorkshopTickRouteImport.update({
+  id: '/api/workshop-tick',
+  path: '/api/workshop-tick',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthorityEngineThankYouRoute = AuthorityEngineThankYouRouteImport.update({
@@ -83,9 +84,14 @@ const AuthorityEngineThankYouRoute = AuthorityEngineThankYouRouteImport.update({
   path: '/authority-engine/thank-you',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiWorkshopTickRoute = ApiWorkshopTickRouteImport.update({
-  id: '/api/workshop-tick',
-  path: '/api/workshop-tick',
+const ProgramThankYouRoute = ProgramThankYouRouteImport.update({
+  id: '/program_/thank-you',
+  path: '/program/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkshopThankYouRoute = WorkshopThankYouRouteImport.update({
+  id: '/workshop_/thank-you',
+  path: '/workshop/thank-you',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop.ics': typeof WorkshopDoticsRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/workshop-tick': typeof ApiWorkshopTickRoute
   '/authority-engine/thank-you': typeof AuthorityEngineThankYouRoute
   '/program/thank-you': typeof ProgramThankYouRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop.ics': typeof WorkshopDoticsRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/workshop-tick': typeof ApiWorkshopTickRoute
   '/authority-engine/thank-you': typeof AuthorityEngineThankYouRoute
   '/program/thank-you': typeof ProgramThankYouRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop.ics': typeof WorkshopDoticsRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/workshop-tick': typeof ApiWorkshopTickRoute
   '/authority-engine_/thank-you': typeof AuthorityEngineThankYouRoute
   '/program_/thank-you': typeof ProgramThankYouRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workshop'
     | '/workshop.ics'
+    | '/api/checkout'
     | '/api/workshop-tick'
     | '/authority-engine/thank-you'
     | '/program/thank-you'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workshop'
     | '/workshop.ics'
+    | '/api/checkout'
     | '/api/workshop-tick'
     | '/authority-engine/thank-you'
     | '/program/thank-you'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/workshop'
     | '/workshop.ics'
+    | '/api/checkout'
     | '/api/workshop-tick'
     | '/authority-engine_/thank-you'
     | '/program_/thank-you'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   WorkshopRoute: typeof WorkshopRoute
   WorkshopDoticsRoute: typeof WorkshopDoticsRoute
+  ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiWorkshopTickRoute: typeof ApiWorkshopTickRoute
   AuthorityEngineThankYouRoute: typeof AuthorityEngineThankYouRoute
   ProgramThankYouRoute: typeof ProgramThankYouRoute
@@ -201,53 +214,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/workshop.ics': {
-      id: '/workshop.ics'
-      path: '/workshop.ics'
-      fullPath: '/workshop.ics'
-      preLoaderRoute: typeof WorkshopDoticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/workshop': {
-      id: '/workshop'
-      path: '/workshop'
-      fullPath: '/workshop'
-      preLoaderRoute: typeof WorkshopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/program': {
-      id: '/program'
-      path: '/program'
-      fullPath: '/program'
-      preLoaderRoute: typeof ProgramRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/authority-engine': {
-      id: '/authority-engine'
-      path: '/authority-engine'
-      fullPath: '/authority-engine'
-      preLoaderRoute: typeof AuthorityEngineRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/audit': {
@@ -257,25 +228,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/authority-engine': {
+      id: '/authority-engine'
+      path: '/authority-engine'
+      fullPath: '/authority-engine'
+      preLoaderRoute: typeof AuthorityEngineRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/workshop_/thank-you': {
-      id: '/workshop_/thank-you'
-      path: '/workshop/thank-you'
-      fullPath: '/workshop/thank-you'
-      preLoaderRoute: typeof WorkshopThankYouRouteImport
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/program_/thank-you': {
-      id: '/program_/thank-you'
-      path: '/program/thank-you'
-      fullPath: '/program/thank-you'
-      preLoaderRoute: typeof ProgramThankYouRouteImport
+    '/program': {
+      id: '/program'
+      path: '/program'
+      fullPath: '/program'
+      preLoaderRoute: typeof ProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshop': {
+      id: '/workshop'
+      path: '/workshop'
+      fullPath: '/workshop'
+      preLoaderRoute: typeof WorkshopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshop.ics': {
+      id: '/workshop.ics'
+      path: '/workshop.ics'
+      fullPath: '/workshop.ics'
+      preLoaderRoute: typeof WorkshopDoticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/checkout': {
+      id: '/api/checkout'
+      path: '/api/checkout'
+      fullPath: '/api/checkout'
+      preLoaderRoute: typeof ApiCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workshop-tick': {
+      id: '/api/workshop-tick'
+      path: '/api/workshop-tick'
+      fullPath: '/api/workshop-tick'
+      preLoaderRoute: typeof ApiWorkshopTickRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/authority-engine_/thank-you': {
@@ -285,11 +298,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorityEngineThankYouRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/workshop-tick': {
-      id: '/api/workshop-tick'
-      path: '/api/workshop-tick'
-      fullPath: '/api/workshop-tick'
-      preLoaderRoute: typeof ApiWorkshopTickRouteImport
+    '/program_/thank-you': {
+      id: '/program_/thank-you'
+      path: '/program/thank-you'
+      fullPath: '/program/thank-you'
+      preLoaderRoute: typeof ProgramThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workshop_/thank-you': {
+      id: '/workshop_/thank-you'
+      path: '/workshop/thank-you'
+      fullPath: '/workshop/thank-you'
+      preLoaderRoute: typeof WorkshopThankYouRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   WorkshopRoute: WorkshopRoute,
   WorkshopDoticsRoute: WorkshopDoticsRoute,
+  ApiCheckoutRoute: ApiCheckoutRoute,
   ApiWorkshopTickRoute: ApiWorkshopTickRoute,
   AuthorityEngineThankYouRoute: AuthorityEngineThankYouRoute,
   ProgramThankYouRoute: ProgramThankYouRoute,

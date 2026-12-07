@@ -1,11 +1,26 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { siteConfig } from "@/config/site";
 import { trackMetaEvent } from "@/lib/authority-engine/analytics";
+import { ProgramCheckout, openCheckout } from "@/components/program/checkout";
 
 const p = siteConfig.program;
 
-/** The 14 days: each of the seven systems gets two days. */
+const stats = [
+  { n: "63%", t: "من المرضى بيختاروا دكتور على دكتور تاني بسبب حضوره أونلاين", src: "Doctor.com، 2018" },
+  { n: "59%", t: "من مدراء الشركات استبعدوا شركة أو مستشار لأنه ما لاقوا عنده محتوى بيفرجي خبرته", src: "Edelman–LinkedIn، 2026" },
+  { n: "92%", t: "من الناس بيثقوا بتوصية من حدا بيعرفوه", src: "Nielsen" },
+];
+
+const systems = [
+  { img: "system-01-meen-enta", t: "مين انت؟", right: "جملة وحدة: مين بتساعد، بشو، وشو الفرق بطريقتك", wrong: "«أنا دكتور أسنان عندي 15 سنة خبرة»: أي دكتور بيقدر يقولها" },
+  { img: "system-02-bank-al-afkar", t: "بنك الأفكار", right: "أفكارك موجودة أصلاً: بالأسئلة اللي عملائك بيسألوك ياها كل يوم", wrong: "تسأل ChatGPT، أو تدوّر بالترندات وحسابات غيرك" },
+  { img: "system-03-al-script", t: "السكربت", right: "4 أسطر: هوك بيوقّف، مشكلة بيحس فيها، جواب من خبرتك، وخطوة جاية", wrong: "«مرحبا، اليوم رح نحكي عن…»: بهالثانية الناس سحبت" },
+  { img: "system-04-yawm-al-tasweer", t: "يوم التصوير", right: "يوم واحد بالشهر، 3 ساعات، محتوى شهر كامل. والموبايل بيكفي", wrong: "تصوّر كل يوم بين مريض ومريض… وبعد أسبوع بتوقف" },
+  { img: "system-05-wajihat-hesabak", t: "واجهة حسابك", right: "3 أسطر بالبايو، و3 بوستات مثبّتة: مين أنا، إثبات، وكيف تشتغل معي", wrong: "بايو فيه ألقاب، ولا شي مثبّت، وآخر بوست من شهرين" },
+  { img: "system-06-men-mutabe-la-ameel", t: "من متابع لعميل", right: "كل فيديو إله خطوة وحدة واضحة، ورد جاهز لما حدا يراسلك", wrong: "الفيديو بيخلص وما في شي بعده" },
+  { img: "system-07-makinat-al-istimrar", t: "ماكينة الاستمرار", right: "يوم ثابت بتنزّل فيه، ونص ساعة بآخر الأسبوع بتشوف شو مشي وبتعيده", wrong: "بتبلّش من الصفر كل فيديو، وأول ما ينضغط شغلك بتوقف" },
+];
+
 const days = [
   { d: "1 و2", t: "مين انت؟", out: "جملة وحدة بتقول شو بتعمل ولمين، بيفهمها أي حدا بيفتح حسابك" },
   { d: "3 و4", t: "بنك الأفكار", out: "أفكار شهر كامل من أسئلة عملائك وشغلك اليومي" },
@@ -16,23 +31,29 @@ const days = [
   { d: "13 و14", t: "ماكينة الاستمرار", out: "خطة بسيطة حتى ما يوقف المحتوى أول ما ينضغط شغلك" },
 ];
 
-const outcomes = ["جملتك: مين إنت وليش يختاروك إنت", "أفكار لشهر كامل", "سكربتات جاهزة", "يوم تصوير خلّصته", "حساب بيحكي عنك"];
+const lives = ["الاثنين 14 ديسمبر", "الخميس 17 ديسمبر", "الثلاثاء 22 ديسمبر", "الثلاثاء 12 يناير"];
 
-/** Value stack. Values are anchored on Ahmad's real prices ($120/hour session, $3,000/month service). */
+const blockers = [
+  { q: "جربت ووقفت", a: "14 يوم مع ناس متلك، ونظام أسبوعي ما بيوقف" },
+  { q: "بستحي من الكاميرا", a: "4 لايفات بشوف فيها تصويرك وبقلّك شو تغيّر" },
+  { q: "ما بعرف شو احكي", a: "بنك أفكار لاختصاصك، وفريق محتوى على Claude بيكتب بلهجتك" },
+  { q: "ما عندي وقت", a: "يوم تصوير واحد بالشهر، وسكربتات جاهزة" },
+];
+
+const stories = [
+  { img: "client-1", who: "مستشار", t: "بوست واحد جاب فوق 100K مشاهدة، ومنه إجاه 11 عميل، كل واحد بـ5,000$" },
+  { img: "client-2", who: "موظف", t: "كان عم ينزّل محتوى ليترك شغله. الإدارة شافت خبرته: رفّعوه لمدير، وزادوا راتبه، وصار الوجه الإعلامي للشركة" },
+  { img: "client-3", who: "صاحب خبرة بمجاله", t: "قال «ما متوقع نتيجة قبل سنة». بعد 3 شهور: «وين ما رحت بلاقي ناس بيعرفوني»" },
+];
+
 const stackCore = [
-  { t: "مين انت؟", v: 97 },
-  { t: "بنك الأفكار", v: 97 },
-  { t: "السكربت", v: 147 },
-  { t: "يوم التصوير", v: 97 },
-  { t: "واجهة حسابك", v: 97 },
-  { t: "من متابع لعميل", v: 147 },
-  { t: "ماكينة الاستمرار", v: 97 },
+  { t: "الأنظمة السبعة، نظام نظام", v: 779 },
   { t: "4 لايفات معي لمراجعة شغلك (مسجّلة)", v: 480 },
   { t: "مجموعة المشتركين", v: 97 },
 ];
 
 const bonuses = [
-  { t: "فريق المحتوى على Claude", d: "Skills بتطلّعلك أفكار، وبتكتب السكربت بلهجتك، والهوكات والكابشن. بيشتغل على أي حساب Claude، حتى المجاني. بيوصلك يوم السكربت", v: 297 },
+  { t: "فريق المحتوى على Claude", d: "بيطلّعلك أفكار، وبيكتب السكربت بلهجتك، والهوكات والكابشن. بيشتغل على أي حساب Claude، حتى المجاني", v: 297 },
   { t: "بنك أفكار لكل الاختصاصات", d: "أفكار جاهزة لكل مهنة: طب، محاماة، استشارات، عقارات، مالية، هندسة، وموظفين", v: 97 },
   { t: "بنك الهوكات الكامل", d: "50 هوك بقوالب جاهزة، بتعبّي الفراغ وبتصوّر", v: 47 },
   { t: "دليل التصوير بالموبايل", d: "إعدادات الآيفون، الضو، والكاميرا الخلفية", v: 47 },
@@ -52,12 +73,16 @@ const fits = [
 const notFits = ["بدّك تصير انفلونسر أو تجيب متابعين وبس", "بدّك حدا يعمل الشغل عنك (هاد إله خدمة تانية)", "ما عندك وقت أبداً هالأسبوعين"];
 
 const faqs = [
-  { q: "إمتى بيبلش وإمتى بيخلص؟", a: `${p.datesLabel}. واللايفات الأربعة: الاثنين 14 ديسمبر، الخميس 17، الثلاثاء 22، والثلاثاء 12 يناير، بوقت المسا حسب توقيت الخليج.` },
-  { q: "اللايفات بتتسجّل؟", a: "إي. كل لايف بيتسجّل وبيضل عندك، فإذا فاتك واحد بتتفرج عليه بعدين." },
-  { q: "قديش بدّه وقت باليوم؟", a: "تقريباً ساعة. كل يوم في مهمة صغيرة، ويوم التصوير هو الأطول." },
+  { q: "إمتى بيبلش وإمتى بيخلص؟", a: `${p.datesLabel}. واللايفات الأربعة: ${lives.join("، ")}، بوقت المسا حسب توقيت الخليج.` },
+  { q: "قديش بدّه وقت باليوم؟", a: "تقريباً ساعة. كل يوم في درس قصير ومهمة وحدة، ويوم التصوير هو الأطول." },
+  { q: "إذا فاتني لايف؟", a: "كل لايف بيتسجّل وبيضل عندك، فبتتفرج عليه بعدين." },
+  { q: "بحتاج معدات؟", a: "لأ. الموبايل بيكفي، والدليل بيعلّمك الإضاءة والصوت والزاوية بدون معدات." },
+  { q: "أنا موظف، بيمشي معي؟", a: "إي. في موظفين طبّقوا وصاروا الوجه الإعلامي لشركتهم. الأنظمة معمولة لحدا عنده شغل وعيلة." },
+  { q: "مجالي ما إله محتوى", a: "مستشار هجرة وصل لمليون ونص مشاهدة. إذا الهجرة إلها محتوى، مجالك إله." },
+  { q: "جربت كورس قبل وما زبط", a: "هون مو كورس تتفرج عليه وبس. كل يوم مهمة بتطبّقها على حسابك، وأنا بشوف شغلك باللايفات وبصلّحه." },
+  { q: "مجالي بالخليج غير", a: "أغلب المسجّلين من الخليج، وأمثلة البرنامج معمولة على مهن الخليج وأسعاره." },
   { q: "لازم أطلع بوجهي؟", a: "أحسن إذا طلعت، بس مو شرط من أول يوم. منلاقي الطريقة اللي بتريحك." },
   { q: "شو الفرق بينه وبين الخدمة الكاملة؟", a: `بالخدمة الكاملة أنا وفريقي منعمل الشغل عنك، وسعرها ${p.servicePrice} دولار (3 شهور). هون إنت بتعمله، وأنا بمشي معك.` },
-  { q: "ليش السعر هيك؟", a: `لأنها الدفعة الأولى. السعر ${p.price} دولار لحد ما يسكّر التسجيل ${p.closesLabel}.` },
   { q: "الدفع صعب عليّ هلّق، شو بعمل؟", a: "ابعتلي عالواتساب +1 647-561-2817 ومنشوف سوا، وفي إمكانية تقسّط على دفعتين." },
 ];
 
@@ -67,24 +92,26 @@ function glowMove(e: React.MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
 
-function BuyButton({ label = `سجّل بالبرنامج · ${p.price}$` }: { label?: string }) {
-  const cls =
-    "btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] shadow-[0_10px_40px_-10px_rgba(var(--acc),0.8)] transition-transform hover:-translate-y-0.5 sm:w-auto";
-  if (!p.checkoutUrl) {
-    return (
-      <Link to="/workshop" className={cls}>
-        احجز مكانك بالندوة المجانية
-      </Link>
-    );
-  }
+function BuyButton({ label = `بدّي انضم · ${p.price}$` }: { label?: string }) {
   return (
-    <a
-      href={p.checkoutUrl}
-      className={cls}
-      onClick={() => trackMetaEvent("InitiateCheckout", { content_name: "program-14-days", value: Number(p.price), currency: "USD" })}
+    <button
+      type="button"
+      onClick={openCheckout}
+      className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] shadow-[0_10px_40px_-10px_rgba(var(--acc),0.8)] transition-transform hover:-translate-y-0.5 sm:w-auto"
     >
       {label}
-    </a>
+    </button>
+  );
+}
+
+function Title({ a, b, sub }: { a: string; b: string; sub?: string }) {
+  return (
+    <div className="text-center">
+      <h2 className="text-2xl leading-[1.5] font-bold text-cream sm:text-4xl">
+        {a} <span className="text-bronze">{b}</span>
+      </h2>
+      {sub && <p className="mx-auto mt-4 max-w-2xl text-base leading-[1.9] text-cream/65 sm:text-lg">{sub}</p>}
+    </div>
   );
 }
 
@@ -98,16 +125,20 @@ function Faq() {
             type="button"
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? null : i)}
-            className="focus-ring flex w-full items-center justify-between gap-4 rounded-[18px] px-6 py-5 text-start text-lg font-bold text-cream"
+            className="flex w-full items-center justify-between gap-4 px-6 py-5 text-start text-lg font-bold text-cream"
           >
             {f.q}
-            <span className={`text-bronze transition-transform ${open === i ? "rotate-45" : ""}`}>+</span>
+            <span className="text-bronze">{open === i ? "−" : "+"}</span>
           </button>
           {open === i && <p className="px-6 pb-5 text-base leading-[1.9] text-cream/75">{f.a}</p>}
         </li>
       ))}
     </ul>
   );
+}
+
+function ProofImg({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  return <img src={`/images/proof/${src}.webp`} alt={alt} loading="lazy" className={`rounded-[14px] border border-white/10 object-cover shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)] ${className}`} />;
 }
 
 export function ProgramLanding() {
@@ -117,102 +148,211 @@ export function ProgramLanding() {
 
   return (
     <main data-ws-theme className="ws-theme min-h-screen overflow-hidden bg-[var(--ws-bg)] text-cream">
-      {/* Hero */}
-      <section className="relative px-5 pt-12 pb-10 sm:px-8 sm:pt-16">
+      {/* 1. Hero */}
+      <section className="relative px-5 pt-12 pb-12 sm:px-8 sm:pt-16">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-8 lg:grid-cols-[1.15fr_1fr]">
-          <div className="pb-6 lg:pb-16">
-            <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
-              برنامج لايف 14 يوم · {p.datesLabel}
-            </p>
-            <h1 className="mt-6 text-[2.4rem] leading-[1.35] font-bold text-cream sm:text-[3.8rem] sm:leading-[1.25]">
-              <mark className="rounded-[10px] bg-bronze px-2 text-[var(--ws-bg)]">خبرتك</mark> أونلاين
-            </h1>
-            <p className="mt-5 text-xl leading-[1.7] text-cream/85 sm:text-2xl">
-              منطبّق الأنظمة السبعة مع بعض، نظام نظام، لحتى الناس تعرف شو بتعمل وليش يختاروك إنت. وبيخلص قبل راس السنة، لتفوت 2027 جاهز
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {outcomes.map((o) => (
-                <li key={o} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-sm text-cream/85">
-                  ✓ {o}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <BuyButton />
-            </div>
-            <p className="mt-3 text-sm text-cream/60">
-              سعر الدفعة الأولى لحد ما يسكّر التسجيل {p.closesLabel}
-            </p>
-          </div>
-          {p.videoUrl ? (
-            <div className="relative w-full self-center overflow-hidden rounded-2xl border border-white/12 bg-black shadow-raised lg:mb-16">
-              {(p.videoUrl as string).endsWith(".mp4") ? (
-                <video src={p.videoUrl} controls playsInline poster="/images/ahmad-cutout.webp" className="aspect-video w-full" />
-              ) : (
-                <iframe src={p.videoUrl} title="فيديو البرنامج" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="aspect-video w-full" />
-              )}
-            </div>
-          ) : (
-            <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
-              <div aria-hidden className="absolute inset-x-6 bottom-0 top-16 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.55),rgba(var(--acc),0.08)_70%,transparent)] blur-xl" />
-              <img src="/images/ahmad-cutout.webp" alt="أحمد السقا" className="relative mx-auto w-full [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" />
+        <div className="relative mx-auto w-full max-w-4xl text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
+            الدفعة المؤسِّسة · برنامج لايف 14 يوم · {p.datesLabel}
+          </p>
+          <h1 className="mt-6 text-[2.3rem] leading-[1.35] font-bold text-cream sm:text-[3.6rem] sm:leading-[1.3]">
+            ليش الأقل خبرة منك
+            <br />
+            <mark className="rounded-[10px] bg-bronze px-2 text-[var(--ws-bg)]">معروف أكتر</mark>؟
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-xl leading-[1.8] text-cream/85 sm:text-2xl">
+            مو لأنه أشطر منك. لأنه أوضح. بـ 14 يوم منمشي على 7 أنظمة، لحتى الناس تعرف شو بتعمل وليش يختاروك إنت
+          </p>
+          {p.videoUrl && (
+            <div className="relative mx-auto mt-8 w-full max-w-3xl overflow-hidden rounded-2xl border border-white/12 bg-black shadow-raised">
+              <iframe src={p.videoUrl} title="فيديو البرنامج" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="aspect-video w-full" />
             </div>
           )}
+          <div className="mt-8">
+            <BuyButton />
+          </div>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-cream/80">
+            {["مستشار هجرة وصل لـ 1.5M مشاهدة", "أكتر من 60 ألف مشترك على يوتيوب", "12 سنة ورا الكاميرا"].map((x) => (
+              <li key={x} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">✓ {x}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* The 14 days */}
+      {/* 2. The gap */}
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <div onMouseMove={glowMove} className="glow-card mx-auto max-w-3xl rounded-[22px] border border-white/10 bg-white/[0.04] p-8 text-center">
+            <p className="text-xl leading-[1.9] text-cream/90 sm:text-2xl">
+              دكتور شاطر عيادته نص فاضية… ودكتور أقل خبرة منه محجوز لشهر
+            </p>
+            <p className="mt-4 text-lg text-cream/70">
+              الفرق ما كان بالخبرة. الفرق كان إنه التاني <span className="font-bold text-bronze">أوضح</span>
+            </p>
+          </div>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {stats.map((s) => (
+              <li key={s.n} onMouseMove={glowMove} className="glow-card rounded-[20px] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 text-center">
+                <p className="font-latin text-5xl font-bold text-bronze" dir="ltr">{s.n}</p>
+                <p className="mt-3 text-base leading-[1.8] text-cream/85">{s.t}</p>
+                <p className="mt-3 text-xs text-cream/45">المصدر: {s.src}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-10 max-w-2xl text-center text-xl leading-[1.9] text-cream/85">
+            قبل ما حدا يحكي معك… بيكون قرر. وقراره مبني على شو لاقى عنك، أو شو ما لاقى
+          </p>
+        </div>
+      </section>
+
+      {/* 3. The mistake */}
+      <section className="px-5 py-14 sm:px-8">
+        <div className="mx-auto w-full max-w-4xl">
+          <Title a="الغلط اللي" b="بيعلّموك ياه" />
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {["نزّل كل يوم", "الحق الترند", "اشتري كاميرا"].map((x) => (
+              <span key={x} className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-lg text-cream/60 line-through decoration-bronze/70">
+                {x}
+              </span>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-[1.9] text-cream/80">
+            بتنزّل أسبوعين، ما بيصير شي، وبتوقف. المشكلة إنك بلّشت من الكاميرا… مو من السؤال الصح. ومو لازم تصير انفلونسر: الناس ما بدها انفلونسر، بدها حدا فاهم شغله، وواضح
+          </p>
+        </div>
+      </section>
+
+      {/* 4. Proof */}
       <section className="px-5 py-16 sm:px-8">
         <div className="mx-auto w-full max-w-6xl">
-          <h2 className="text-center text-2xl font-bold text-cream sm:text-4xl">
-            شو منعمل <span className="text-bronze">كل يومين</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-[1.9] text-cream/65">
-            كل نظام إله يومين: يوم منفهمه، ويوم بتطبّقه على شغلك إنت
-          </p>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Title a="نفس الأنظمة" b="مع عملائي" sub="مو وعود. هدول أرقام حقيقية من حسابات اشتغلت عليها" />
+
+          <div className="mt-10 rounded-[22px] border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+            <p className="text-sm font-semibold text-bronze">WestStep · مستشار هجرة</p>
+            <h3 className="mt-2 text-xl font-bold sm:text-2xl">أول 15 فيديو: 3 فيهم عدّوا الـ100 ألف. وبعدين كمّل على نفس النظام ووصل للمليون</h3>
+            <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5">
+              {["ws-1500k", "ws-340k", "ws-277k", "ws-158k", "ws-150k"].map((x) => (
+                <ProofImg key={x} src={x} alt="فيديو من حساب WestStep مع عدد المشاهدات" className="aspect-[3/4] w-full" />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <div className="rounded-[22px] border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+              <p className="text-sm font-semibold text-bronze">AJI Canada · مستشار هجرة تاني</p>
+              <h3 className="mt-2 text-xl font-bold">نفس النظام: 207K على الفيديو التعريفي من جوّا المكتب</h3>
+              <div className="mt-6 grid grid-cols-3 gap-3">
+                {["aji-207k", "aji-110k", "aji-83k"].map((x) => (
+                  <ProofImg key={x} src={x} alt="فيديو من حساب AJI Canada مع عدد المشاهدات" className="aspect-[9/14] w-full" />
+                ))}
+              </div>
+            </div>
+            <div className="rounded-[22px] border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+              <p className="text-sm font-semibold text-bronze">رسالة من صديقي محمود</p>
+              <h3 className="mt-2 text-xl font-bold">ديسمبر عادةً شهر ميت عنده… وصار تقريباً fully booked</h3>
+              <ProofImg src="mahmoud" alt="رسالة واتساب من محمود عن زيادة الحجوزات" className="mt-6 w-full object-contain" />
+            </div>
+          </div>
+
+          <h3 className="mt-14 text-center text-xl font-bold sm:text-2xl">شو صار مع ناس طبّقوا فعلاً</h3>
+          <p className="mt-2 text-center text-sm text-cream/55">رسائل حقيقية، بدون اسم ولا صورة</p>
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+            {stories.map((s) => (
+              <li key={s.img} onMouseMove={glowMove} className="glow-card flex flex-col rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
+                <p className="text-sm font-semibold text-bronze">{s.who}</p>
+                <p className="mt-2 text-base leading-[1.85] text-cream/85">{s.t}</p>
+                <ProofImg src={s.img} alt="رسالة حقيقية من العميل، بدون اسم ولا صورة" className="mt-5 w-full object-contain" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. The seven systems */}
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto w-full max-w-6xl">
+          <Title a="الأنظمة" b="السبعة" sub="ولا واحد فيهم بدّه تصير انفلونسر. كلهم بدّهن تصير أوضح" />
+          <ol className="mt-10 grid gap-5 md:grid-cols-2">
+            {systems.map((s, i) => (
+              <li key={s.t} onMouseMove={glowMove} className="glow-card flex gap-5 rounded-[22px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+                <img src={`/images/systems/${s.img}.webp`} alt={`صورة نظام ${s.t}`} loading="lazy" className="h-36 w-28 shrink-0 rounded-[14px] object-cover sm:h-44 sm:w-32" />
+                <div>
+                  <span className="text-sm font-bold text-bronze">النظام {i + 1} من 7</span>
+                  <h3 className="mt-1 text-xl font-bold">{s.t}</h3>
+                  <p className="mt-3 text-base leading-[1.75] text-cream/85">
+                    <span className="font-bold text-[#5BD38A]">الصح: </span>
+                    {s.right}
+                  </p>
+                  <p className="mt-2 text-sm leading-[1.75] text-cream/55">
+                    <span className="font-bold">الغلط: </span>
+                    {s.wrong}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 text-center">
+            <BuyButton />
+          </div>
+        </div>
+      </section>
+
+      {/* 6. How it works */}
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto w-full max-w-6xl">
+          <Title a="كيف بيمشي" b="البرنامج" sub="كل يوم: درس قصير + مهمة وحدة بتطبّقها على حسابك. وكل نظام إله يومين" />
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {days.map((x) => (
-              <li
-                key={x.t}
-                onMouseMove={glowMove}
-                className="glow-card rounded-[20px] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 shadow-[0_20px_60px_-35px_rgba(var(--acc),0.6)]"
-              >
-                <span className="text-sm font-bold text-bronze">
-                  اليوم {x.d}
-                </span>
+              <li key={x.t} onMouseMove={glowMove} className="glow-card rounded-[20px] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6">
+                <span className="text-sm font-bold text-bronze">اليوم {x.d}</span>
                 <h3 className="mt-2 text-xl font-bold text-cream">{x.t}</h3>
                 <p className="mt-2 text-base leading-[1.8] text-cream/70">{x.out}</p>
               </li>
             ))}
+            <li className="rounded-[20px] border border-bronze/40 bg-bronze/10 p-6">
+              <span className="text-sm font-bold text-bronze">4 لايفات معي</span>
+              <ul className="mt-3 space-y-1.5 text-base text-cream/85">
+                {lives.map((l) => (
+                  <li key={l}>• {l}</li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm text-cream/60">بشوف فيها شغلك وبصلّحه، وكلها متسجّلة</p>
+            </li>
           </ol>
-        </div>
-      </section>
 
-      {/* Bonuses */}
-      <section className="px-5 py-14 sm:px-8">
-        <div className="mx-auto w-full max-w-6xl">
-          <h2 className="text-center text-2xl font-bold text-cream sm:text-4xl">
-            وكمان <span className="text-bronze">بتاخد</span>
-          </h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {bonuses.map((x) => (
-              <li key={x.t} onMouseMove={glowMove} className="glow-card rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-xl font-bold text-cream">{x.t}</h3>
-                  <span className="shrink-0 rounded-full bg-bronze/15 px-3 py-1 font-latin text-sm font-bold text-bronze" dir="ltr">${x.v}</span>
-                </div>
-                <p className="mt-2 text-base leading-[1.8] text-cream/70">{x.d}</p>
+          <h3 className="mt-14 text-center text-xl font-bold sm:text-2xl">شو موقّفك لهلّق؟ هون الجواب</h3>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {blockers.map((b) => (
+              <li key={b.q} onMouseMove={glowMove} className="glow-card rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
+                <p className="text-lg font-bold text-cream/60">«{b.q}»</p>
+                <p className="mt-3 text-base leading-[1.8] text-cream/90">{b.a}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-center text-sm text-cream/60">وشهادة إتمام مني للي بيطبّق المهام (مو شهادة معتمدة من جهة رسمية)</p>
         </div>
       </section>
 
-      {/* Fit */}
+      {/* 7. About */}
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.3fr]">
+          <img src="/images/ahmad-suit.webp" alt="أحمد السقا" loading="lazy" className="mx-auto w-full max-w-sm rounded-[24px] object-cover" />
+          <div>
+            <p className="text-sm font-semibold text-bronze">مين أنا</p>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">أحمد السقا</h2>
+            <ul className="mt-6 space-y-3 text-lg leading-[1.8] text-cream/85">
+              <li>• درست صيدلة… وما اشتغلت ولا يوم صيدلي</li>
+              <li>• قناة يوتيوب وصلت لأكتر من 60 ألف مشترك</li>
+              <li>• جريدة البيان · MotionArabia بدبي · وثائقي للجزيرة</li>
+              <li>• أكتر من 12 سنة ورا الكاميرا، عم خلّي غيري يبيّن</li>
+            </ul>
+            <ProofImg src="insta-550k" alt="لوحة إنستغرام: 550.3K مشاهدة بآخر 30 يوم" className="mt-6 w-full object-contain" />
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Fit */}
       <section className="px-5 py-14 sm:px-8">
-        <div className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-2">
           <div onMouseMove={glowMove} className="glow-card rounded-[20px] border border-bronze/35 bg-bronze/10 p-7">
             <h2 className="text-2xl font-bold text-cream">البرنامج إلك إذا</h2>
             <ul className="mt-5 space-y-3">
@@ -238,58 +378,71 @@ export function ProgramLanding() {
         </div>
       </section>
 
-      {/* Price */}
-      <section className="relative px-5 py-16 sm:px-8">
+      {/* 9. Offer, price and on-site checkout */}
+      <section id="checkout" className="relative scroll-mt-6 px-5 py-16 sm:px-8">
         <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.18),transparent)] blur-2xl" />
-        <div className="glow-card glow-card--always relative mx-auto w-full max-w-2xl rounded-[24px] border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-8 text-center shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-10">
-          <h2 className="text-2xl font-bold text-cream sm:text-3xl">شو بتاخد بالزبط</h2>
-          <ul className="mt-6 space-y-2 text-start">
-            {[...stackCore, ...bonuses].map((x) => (
-              <li key={x.t} className="flex items-center justify-between gap-4 border-b border-white/10 pb-2 text-base text-cream/85">
-                <span>{x.t}</span>
-                <span className="font-latin text-cream/60" dir="ltr">${x.v}</span>
+        <div className="relative mx-auto w-full max-w-2xl">
+          <div className="mb-8 rounded-[20px] border border-white/10 bg-white/[0.04] p-6 text-center">
+            <p className="text-lg font-bold">كم بيسوى عميل واحد إلك؟</p>
+            <div className="mt-4 grid gap-3 text-base text-cream/80 sm:grid-cols-2">
+              <p>استشارة محامي بدبي<br /><span className="font-bold text-cream">500 لـ 1,500 درهم</span></p>
+              <p>زراعة سن بجدة<br /><span className="font-bold text-cream">1,500 لـ 5,000 ريال</span></p>
+            </div>
+            <p className="mt-4 text-base text-bronze">عميل واحد بيغطي سعر برنامج قد يغيّر مستقبلك</p>
+          </div>
+
+          <div className="glow-card glow-card--always rounded-[24px] border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-7 text-center shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-10">
+            <p className="text-sm font-semibold text-bronze">الدفعة المؤسِّسة · {p.datesLabel}</p>
+            <h2 className="mt-2 text-3xl font-bold text-cream">{p.name}</h2>
+            <ul className="mt-6 space-y-2 text-start">
+              {[...stackCore, ...bonuses].map((x) => (
+                <li key={x.t} className="flex items-center justify-between gap-4 border-b border-white/10 pb-2 text-base text-cream/85">
+                  <span>{x.t}</span>
+                  <span className="font-latin text-cream/60" dir="ltr">${x.v}</span>
+                </li>
+              ))}
+              <li className="flex items-center justify-between gap-4 pb-2 text-base text-cream/85">
+                <span>وشهادة الدفعة المؤسِّسة للي بيخلّص</span>
+                <span className="text-cream/60">✓</span>
               </li>
-            ))}
-          </ul>
-          <div className="mt-5 flex items-center justify-between text-lg font-bold text-cream">
-            <span>المجموع</span>
-            <span className="font-latin text-cream/60 line-through decoration-bronze/70" dir="ltr">${fmt(stackTotal)}</span>
-          </div>
-          <h3 className="mt-8 text-xl font-bold text-cream">سعر الدفعة الأولى</h3>
-          <div className="mt-2 font-latin text-6xl font-bold text-bronze" dir="ltr">
-            ${p.price}
-          </div>
-          <p className="mt-2 text-base text-cream/70">دفعة وحدة · {p.datesLabel}</p>
-          <p className="mx-auto mt-5 max-w-md text-base leading-[1.9] text-cream/75">
-            السعر هيك لحد ما يسكّر التسجيل {p.closesLabel}
-          </p>
-          <div className="mt-8">
-            <BuyButton />
+            </ul>
+            <div className="mt-5 flex items-center justify-between text-lg font-bold text-cream">
+              <span>القيمة كلها</span>
+              <span className="font-latin text-cream/60 line-through decoration-bronze/70" dir="ltr">${fmt(stackTotal)}</span>
+            </div>
+            <div className="mt-6 font-latin text-7xl font-bold text-bronze" dir="ltr">${p.price}</div>
+            <p className="mt-2 text-base text-cream/70">دفعة وحدة · التسجيل بيسكّر {p.closesLabel}</p>
+
+            <div className="mt-6 rounded-[16px] border border-[#5BD38A]/40 bg-[#5BD38A]/10 p-5 text-start">
+              <p className="font-bold text-[#5BD38A]">ضمان: اشتغل وشوف</p>
+              <p className="mt-2 text-base leading-[1.8] text-cream/85">
+                اعمل مهام أول 7 أيام بالكوميونتي، وإذا ما حسّيت إنك صرت أوضح، برجعلك مصاريك كاملة. اطلبها لحد 20 ديسمبر
+              </p>
+            </div>
+
+            <ProgramCheckout />
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <section className="px-5 py-14 sm:px-8">
-        <div className="mx-auto w-full max-w-3xl text-center">
-          <h2 className="text-2xl font-bold text-cream sm:text-4xl">
-            مين <span className="text-bronze">أحمد السقا</span>؟
-          </h2>
-          <p className="mt-6 text-base leading-[1.95] text-cream/75 sm:text-lg">
-            12 سنة ورا الكاميرا بين دبي وكندا، من جريدة البيان وMotionArabia لوثائقي للجزيرة. اشتغلت مع عيادات وشركات
-            ومكاتب استشارات، وحسابات عملاء وصلت لمئات آلاف المشاهدات من أول شهر
-          </p>
-        </div>
-      </section>
-
-      {/* FAQ */}
+      {/* 10. FAQ */}
       <section className="px-5 py-16 sm:px-8">
         <div className="mx-auto w-full max-w-3xl">
-          <h2 className="text-center text-2xl font-bold text-cream sm:text-4xl">
-            عندك <span className="text-bronze">سؤال</span>؟
-          </h2>
+          <Title a="عندك" b="سؤال؟" />
           <Faq />
-          <div className="mt-12 text-center">
+        </div>
+      </section>
+
+      {/* 11. Close */}
+      <section className="px-5 pt-6 pb-24 sm:px-8">
+        <div className="mx-auto w-full max-w-3xl text-center">
+          <p className="text-2xl leading-[1.7] font-bold sm:text-3xl">
+            الناس ما رح تعرف قديش إنت شاطر…
+            <br />
+            <span className="text-bronze">إذا إنت ما قلتلها</span>
+          </p>
+          <p className="mt-5 text-lg text-cream/75">شوفك يوم 13، ومنفوت 2027 جاهزين</p>
+          <div className="mt-8">
             <BuyButton />
           </div>
         </div>
