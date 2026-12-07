@@ -56,7 +56,9 @@ export const siteConfig = {
     /** Founding price holds until registration closes. */
     closesLabel: "الأحد 13 ديسمبر",
     /** Payment link (Stripe or Skool). Empty = the buy buttons point to the free workshop instead. */
-    checkoutUrl: "",
+    checkoutUrl: "https://buy.stripe.com/00wfZg0M81mGdXR1A79Ve00",
+    /** Private Skool group. Buyers press Join and answer the payment-email question; Ahmad approves. */
+    skoolJoinUrl: "https://www.skool.com/expertise-online-ahmad-sakka-9155/about",
     /** Sales video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
     videoUrl: "https://www.youtube-nocookie.com/embed/MGx6Pv2shAg?rel=0&modestbranding=1&playsinline=1",
   },

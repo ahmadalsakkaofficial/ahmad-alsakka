@@ -19,6 +19,7 @@ import { Route as AuthorityEngineRouteImport } from './routes/authority-engine'
 import { Route as AuditRouteImport } from './routes/audit'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkshopThankYouRouteImport } from './routes/workshop_.thank-you'
+import { Route as ProgramThankYouRouteImport } from './routes/program_.thank-you'
 import { Route as AuthorityEngineThankYouRouteImport } from './routes/authority-engine_.thank-you'
 import { Route as ApiWorkshopTickRouteImport } from './routes/api.workshop-tick'
 
@@ -72,6 +73,11 @@ const WorkshopThankYouRoute = WorkshopThankYouRouteImport.update({
   path: '/workshop/thank-you',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgramThankYouRoute = ProgramThankYouRouteImport.update({
+  id: '/program_/thank-you',
+  path: '/program/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthorityEngineThankYouRoute = AuthorityEngineThankYouRouteImport.update({
   id: '/authority-engine_/thank-you',
   path: '/authority-engine/thank-you',
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/workshop.ics': typeof WorkshopDoticsRoute
   '/api/workshop-tick': typeof ApiWorkshopTickRoute
   '/authority-engine/thank-you': typeof AuthorityEngineThankYouRoute
+  '/program/thank-you': typeof ProgramThankYouRoute
   '/workshop/thank-you': typeof WorkshopThankYouRoute
 }
 export interface FileRoutesByTo {
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/workshop.ics': typeof WorkshopDoticsRoute
   '/api/workshop-tick': typeof ApiWorkshopTickRoute
   '/authority-engine/thank-you': typeof AuthorityEngineThankYouRoute
+  '/program/thank-you': typeof ProgramThankYouRoute
   '/workshop/thank-you': typeof WorkshopThankYouRoute
 }
 export interface FileRoutesById {
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/workshop.ics': typeof WorkshopDoticsRoute
   '/api/workshop-tick': typeof ApiWorkshopTickRoute
   '/authority-engine_/thank-you': typeof AuthorityEngineThankYouRoute
+  '/program_/thank-you': typeof ProgramThankYouRoute
   '/workshop_/thank-you': typeof WorkshopThankYouRoute
 }
 export interface FileRouteTypes {
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/workshop.ics'
     | '/api/workshop-tick'
     | '/authority-engine/thank-you'
+    | '/program/thank-you'
     | '/workshop/thank-you'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/workshop.ics'
     | '/api/workshop-tick'
     | '/authority-engine/thank-you'
+    | '/program/thank-you'
     | '/workshop/thank-you'
   id:
     | '__root__'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/workshop.ics'
     | '/api/workshop-tick'
     | '/authority-engine_/thank-you'
+    | '/program_/thank-you'
     | '/workshop_/thank-you'
   fileRoutesById: FileRoutesById
 }
@@ -183,6 +195,7 @@ export interface RootRouteChildren {
   WorkshopDoticsRoute: typeof WorkshopDoticsRoute
   ApiWorkshopTickRoute: typeof ApiWorkshopTickRoute
   AuthorityEngineThankYouRoute: typeof AuthorityEngineThankYouRoute
+  ProgramThankYouRoute: typeof ProgramThankYouRoute
   WorkshopThankYouRoute: typeof WorkshopThankYouRoute
 }
 
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkshopThankYouRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/program_/thank-you': {
+      id: '/program_/thank-you'
+      path: '/program/thank-you'
+      fullPath: '/program/thank-you'
+      preLoaderRoute: typeof ProgramThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/authority-engine_/thank-you': {
       id: '/authority-engine_/thank-you'
       path: '/authority-engine/thank-you'
@@ -287,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkshopDoticsRoute: WorkshopDoticsRoute,
   ApiWorkshopTickRoute: ApiWorkshopTickRoute,
   AuthorityEngineThankYouRoute: AuthorityEngineThankYouRoute,
+  ProgramThankYouRoute: ProgramThankYouRoute,
   WorkshopThankYouRoute: WorkshopThankYouRoute,
 }
 export const routeTree = rootRouteImport
