@@ -57,12 +57,17 @@ export const Route = createFileRoute("/api/checkout")({
         }
         // Newer API versions call it embedded_page; older account versions only know embedded.
         let r = await stripe("/checkout/sessions", { method: "POST", body: sessionParams("embedded_page", origin, ref) });
-        if (!r.ok && /ui_mode/i.test(r.json.error?.message ?? "")) {
+        if (!r.ok && /ui_mode|embedded_page/i.test(`${r.json.error?.message ?? ""} ${(r.json.error as { param?: string } | undefined)?.param ?? ""}`)) {
           r = await stripe("/checkout/sessions", { method: "POST", body: sessionParams("embedded", origin, ref) });
         }
         if (!r.ok) {
-          console.error("stripe session failed", r.json.error?.message);
-          return Response.json({ error: "stripe_error" }, { status: 502 });
+          const e = r.json.error as { message?: string; code?: string; type?: string; param?: string } | undefined;
+          console.error("stripe session failed", e?.message);
+          // Stripe's error text names the problem (key type, parameter) and never contains the key itself.
+          return Response.json(
+            { error: "stripe_error", code: e?.code ?? e?.type ?? "", param: e?.param ?? "", detail: (e?.message ?? "").slice(0, 300) },
+            { status: 502 },
+          );
         }
         return Response.json({
           clientSecret: r.json["client_secret"],
