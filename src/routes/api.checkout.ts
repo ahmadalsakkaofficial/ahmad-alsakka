@@ -29,7 +29,7 @@ function sessionParams(uiMode: string, origin: string, ref: Record<string, strin
   b.set("line_items[0][quantity]", "1");
   b.set("line_items[0][price_data][currency]", "usd");
   b.set("line_items[0][price_data][unit_amount]", String(Number(p.price) * 100));
-  b.set("line_items[0][price_data][product_data][name]", `${p.name} · ${p.nameEn}`);
+  b.set("line_items[0][price_data][product_data][name]", p.name);
   b.set("line_items[0][price_data][product_data][description]", `برنامج لايف 14 يوم · ${p.datesLabel}`);
   b.set("return_url", `${origin}/program/thank-you?session_id={CHECKOUT_SESSION_ID}`);
   b.set("customer_creation", "always");
