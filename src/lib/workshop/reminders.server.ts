@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { brevo, emailShell, workshopCalendarUrl } from "./brevo.server";
 
 const w = siteConfig.workshop;
-type Kind = "day" | "hour" | "live";
+type Kind = "day" | "hour" | "min10" | "live";
 const MIN = 60_000;
 
 const timesHtml = `<div style="background:#fff8e8;border-right:4px solid #F5B942;border-radius:10px;padding:14px 16px;margin:0 0 18px;line-height:2">
@@ -41,6 +41,16 @@ ${btn(link, "ادخل للندوة")}
 <p style="margin:0">بشوفك هلّق،<br>أحمد</p>`),
     };
   }
+  if (kind === "min10") {
+    return {
+      subject: `دقايق ومنبلّش 🔥`,
+      html: emailShell(`
+<p style="margin:0 0 14px">{{params.FIRST}}، بعد 10 دقايق منبلّش.</p>
+<p style="margin:0 0 14px">فوت هلّق لحتى تلحق أول دقيقة. أول شي رح احكيه هو أهم شي بالندوة.</p>
+${btn(link, "ادخل للندوة")}
+<p style="margin:0">أحمد</p>`),
+    };
+  }
   return {
     subject: `بلّشنا هلّق 🔴 فوت`,
     html: emailShell(`
@@ -54,7 +64,8 @@ function dueKinds(now: number): Kind[] {
   const start = new Date(w.startIso).getTime();
   const due: Kind[] = [];
   if (now >= start - 24 * 60 * MIN && now < start - 90 * MIN) due.push("day");
-  if (w.meetingUrl && now >= start - 60 * MIN && now < start) due.push("hour");
+  if (w.meetingUrl && now >= start - 60 * MIN && now < start - 15 * MIN) due.push("hour");
+  if (w.meetingUrl && now >= start - 12 * MIN && now < start) due.push("min10");
   if (w.meetingUrl && now >= start && now < start + 20 * MIN) due.push("live");
   return due;
 }
