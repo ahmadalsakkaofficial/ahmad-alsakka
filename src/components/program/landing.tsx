@@ -105,7 +105,7 @@ function BuyButton({ label = `بدّي انضم · ${p.price}$` }: { label?: str
   return (
     <button
       type="button"
-      onClick={openCheckout}
+      onClick={() => openCheckout()}
       className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] shadow-[0_10px_40px_-10px_rgba(var(--acc),0.8)] transition-transform hover:-translate-y-0.5 sm:w-auto"
     >
       {label}
@@ -232,7 +232,7 @@ function MobileBar() {
           <p className="font-latin text-2xl font-bold text-bronze" dir="ltr">${p.price}</p>
           <p className="text-xs text-cream/70">التسجيل بيسكّر {p.closesLabel}</p>
         </div>
-        <button type="button" onClick={openCheckout} className="focus-ring rounded-[12px] bg-bronze px-6 py-3 text-base font-bold text-[var(--ws-bg)]">
+        <button type="button" onClick={() => openCheckout()} className="focus-ring rounded-[12px] bg-bronze px-6 py-3 text-base font-bold text-[var(--ws-bg)]">
           سجّل هلّق
         </button>
       </div>
@@ -573,6 +573,17 @@ export function ProgramLanding() {
             </div>
 
             <ProgramCheckout />
+          </div>
+
+          <div id="vip" className="mt-8 scroll-mt-6 rounded-[24px] border border-white/15 bg-white/[0.04] p-7 text-center sm:p-10">
+            <p className="text-sm font-semibold text-bronze">VIP · {p.vipSpots} أماكن بس</p>
+            <h3 className="mt-2 text-2xl font-bold text-cream sm:text-3xl">البرنامج + 4 جلسات شخصية معي</h3>
+            <p className="mx-auto mt-4 max-w-lg text-base leading-[1.8] text-cream/80">
+              كل شي بالبرنامج، وفوقه 4 جلسات لحالنا خلال الشهر، منشتغل فيها على حسابك إنت بالتفصيل
+            </p>
+            <div className="mt-6 font-latin text-6xl font-bold text-cream" dir="ltr">${p.vipPrice}</div>
+            <p className="mt-2 text-base text-cream/70">الجلسات لحالها بـ {p.vipPrice}$، يعني البرنامج بيجيك كأنه ببلاش</p>
+            <ProgramCheckout tier="vip" />
           </div>
         </div>
       </section>

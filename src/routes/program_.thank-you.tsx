@@ -20,6 +20,7 @@ export const Route = createFileRoute("/program_/thank-you")({
 function ProgramThankYou() {
   const { session_id } = Route.useSearch();
 
+  const [vip, setVip] = useState(false);
   const [email, setEmail] = useState("");
 
   useEffect(() => {
@@ -41,6 +42,7 @@ function ProgramThankYou() {
       .then((d) => {
         if (cancelled) return;
         if (d.email) setEmail(d.email);
+        if ((d.amount ?? 0) >= Number(p.vipPrice)) setVip(true);
         // "unknown" means the server can't check (keys not set yet): trust the redirect.
         if (d.status === "complete" || d.status === "unknown") send(d.amount || Number(p.price));
       })
@@ -63,6 +65,9 @@ function ProgramThankYou() {
       t: `البرنامج بيبلّش ${p.datesLabel}`,
       d: "بتنقبل خلال ساعات. وكل يوم بيفتحلك درس قصير ومهمة وحدة",
     },
+    ...(vip
+      ? [{ t: "جلساتك الأربعة (VIP)", d: "رح نتواصل معك عالواتساب لنحجز مواعيد الجلسات. وإذا بدك تسبقنا: +1 647-561-2817" }]
+      : []),
   ];
 
   return (

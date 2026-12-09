@@ -7,10 +7,14 @@ const p = siteConfig.program;
 /** Any buy button on the page opens the on-site checkout through this event. */
 export const OPEN_CHECKOUT = "program:open-checkout";
 
-export function openCheckout() {
-  trackMetaEvent("InitiateCheckout", { content_name: "program-14-days", value: Number(p.price), currency: "USD" });
-  document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.dispatchEvent(new Event(OPEN_CHECKOUT));
+export type Tier = "core" | "vip";
+
+const tierPrice = (t: Tier) => (t === "vip" ? p.vipPrice : p.price);
+
+export function openCheckout(tier: Tier = "core") {
+  trackMetaEvent("InitiateCheckout", { content_name: tier === "vip" ? "program-vip" : "program-14-days", value: Number(tierPrice(tier)), currency: "USD" });
+  document.getElementById(tier === "vip" ? "vip" : "checkout")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.dispatchEvent(new CustomEvent(OPEN_CHECKOUT, { detail: tier }));
 }
 
 type Loaded = {
@@ -33,7 +37,8 @@ function utm() {
 }
 
 /** The pay section. Stripe's form renders inside the page; if anything fails, it falls back to the Stripe payment link. */
-export function ProgramCheckout() {
+export function ProgramCheckout({ tier = "core" }: { tier?: Tier }) {
+  const price = tierPrice(tier);
   const [st, setSt] = useState<State>({ s: "idle" });
 
   const start = useCallback(async () => {
@@ -43,7 +48,7 @@ export function ProgramCheckout() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(utm()),
+        body: JSON.stringify({ ...utm(), tier }),
       });
       const data = (await res.json()) as { clientSecret?: string; publishableKey?: string };
       if (!res.ok || !data.clientSecret || !data.publishableKey) throw new Error("no session");
@@ -61,10 +66,12 @@ export function ProgramCheckout() {
   }, [st.s]);
 
   useEffect(() => {
-    const h = () => void start();
+    const h = (e: Event) => {
+      if (((e as CustomEvent).detail ?? "core") === tier) void start();
+    };
     window.addEventListener(OPEN_CHECKOUT, h);
     return () => window.removeEventListener(OPEN_CHECKOUT, h);
-  }, [start]);
+  }, [start, tier]);
 
   return (
     <div className="mt-8">
@@ -77,10 +84,10 @@ export function ProgramCheckout() {
       ) : st.s === "fallback" ? (
         <div className="text-center">
           <a
-            href={p.checkoutUrl}
+            href={tier === "vip" ? "https://wa.me/16475612817" : p.checkoutUrl}
             className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] sm:w-auto"
           >
-            كمّل الدفع · {p.price}$
+            {tier === "vip" ? "تواصل معنا عالواتساب لتكمّل" : `كمّل الدفع · ${price}$`}
           </a>
           <p className="mt-3 text-sm text-cream/60">بيفتحلك صفحة دفع آمنة من Stripe، وبترجع لهون بعد الدفع</p>
         </div>
@@ -88,13 +95,13 @@ export function ProgramCheckout() {
         <button
           type="button"
           onClick={() => {
-            trackMetaEvent("InitiateCheckout", { content_name: "program-14-days", value: Number(p.price), currency: "USD" });
+            trackMetaEvent("InitiateCheckout", { content_name: tier === "vip" ? "program-vip" : "program-14-days", value: Number(price), currency: "USD" });
             void start();
           }}
           disabled={st.s === "loading"}
           className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] disabled:opacity-70"
         >
-          {st.s === "loading" ? "لحظة…" : `أكمل الدفع · ${p.price}$`}
+          {st.s === "loading" ? "لحظة…" : `أكمل الدفع · ${price}$`}
         </button>
       )}
       <p className="mt-4 text-center text-sm text-cream/60">

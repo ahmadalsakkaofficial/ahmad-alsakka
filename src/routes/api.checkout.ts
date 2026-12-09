@@ -22,15 +22,19 @@ async function stripe(path: string, init: { method: "GET" | "POST"; body?: URLSe
   return { ok: res.ok, json };
 }
 
-function sessionParams(uiMode: string, origin: string, ref: Record<string, string>) {
+function sessionParams(uiMode: string, origin: string, ref: Record<string, string>, vip: boolean) {
   const b = new URLSearchParams();
   b.set("ui_mode", uiMode);
   b.set("mode", "payment");
   b.set("line_items[0][quantity]", "1");
   b.set("line_items[0][price_data][currency]", "usd");
-  b.set("line_items[0][price_data][unit_amount]", String(Number(p.price) * 100));
-  b.set("line_items[0][price_data][product_data][name]", p.name);
-  b.set("line_items[0][price_data][product_data][description]", `برنامج لايف 14 يوم · ${p.datesLabel}`);
+  b.set("line_items[0][price_data][unit_amount]", String(Number(vip ? p.vipPrice : p.price) * 100));
+  b.set("line_items[0][price_data][product_data][name]", vip ? `${p.name} VIP` : p.name);
+  b.set(
+    "line_items[0][price_data][product_data][description]",
+    vip ? `البرنامج + 4 جلسات شخصية مع أحمد · ${p.datesLabel}` : `برنامج لايف 14 يوم · ${p.datesLabel}`,
+  );
+  b.set("metadata[tier]", vip ? "vip" : "core");
   b.set("return_url", `${origin}/program/thank-you?session_id={CHECKOUT_SESSION_ID}`);
   b.set("customer_creation", "always");
   b.set("allow_promotion_codes", "true");
@@ -47,8 +51,10 @@ export const Route = createFileRoute("/api/checkout")({
         if (!secretKey()) return Response.json({ error: "not_configured" }, { status: 503 });
         const origin = new URL(request.url).origin;
         let ref: Record<string, string> = {};
+        let vip = false;
         try {
           const body = (await request.json()) as Record<string, unknown>;
+          vip = body["tier"] === "vip";
           for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"]) {
             if (typeof body[k] === "string") ref[k] = body[k] as string;
           }
@@ -56,9 +62,9 @@ export const Route = createFileRoute("/api/checkout")({
           ref = {};
         }
         // Newer API versions call it embedded_page; older account versions only know embedded.
-        let r = await stripe("/checkout/sessions", { method: "POST", body: sessionParams("embedded_page", origin, ref) });
+        let r = await stripe("/checkout/sessions", { method: "POST", body: sessionParams("embedded_page", origin, ref, vip) });
         if (!r.ok && /ui_mode|embedded_page/i.test(`${r.json.error?.message ?? ""} ${(r.json.error as { param?: string } | undefined)?.param ?? ""}`)) {
-          r = await stripe("/checkout/sessions", { method: "POST", body: sessionParams("embedded", origin, ref) });
+          r = await stripe("/checkout/sessions", { method: "POST", body: sessionParams("embedded", origin, ref, vip) });
         }
         if (!r.ok) {
           const e = r.json.error as { message?: string; code?: string; type?: string; param?: string } | undefined;

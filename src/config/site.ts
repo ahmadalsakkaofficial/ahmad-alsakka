@@ -51,6 +51,9 @@ export const siteConfig = {
     nameEn: "14 Days to Get Known",
     datesLabel: "من 13 لـ 26 ديسمبر",
     price: "197",
+    /** VIP: the program + 4 one-to-one sessions, 10 places. Sold on the same on-site checkout. */
+    vipPrice: "480",
+    vipSpots: 10,
     /** The done-for-you service price shown for comparison. */
     servicePrice: "9,000",
     /** Founding price holds until registration closes. */
