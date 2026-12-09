@@ -253,7 +253,7 @@ export function ProgramLanding() {
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
         <div className="relative mx-auto w-full max-w-4xl text-center">
           <div className="mb-5 flex items-center justify-center gap-3">
-            <img src="/images/ahmad-suit.webp" alt="أحمد السقا" className="h-11 w-11 rounded-full border border-bronze/50 object-cover object-top" />
+            <img src="/images/ahmad-pro-avatar.webp" alt="أحمد السقا" className="h-12 w-12 rounded-full border border-bronze/50 object-cover" />
             <p className="text-start text-sm leading-[1.6] text-cream/80 sm:text-base">
               <span className="font-bold text-cream">أحمد السقا</span>
               <br />
@@ -471,7 +471,7 @@ export function ProgramLanding() {
       {/* 7. About */}
       <section className="px-5 py-16 sm:px-8">
         <div className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.3fr]">
-          <img src="/images/ahmad-suit.webp" alt="أحمد السقا" loading="lazy" className="mx-auto w-full max-w-sm rounded-[24px] object-cover" />
+          <img src="/images/ahmad-pro-talk.webp" alt="أحمد السقا" loading="lazy" className="mx-auto aspect-[4/5] w-full max-w-sm rounded-[24px] object-cover object-[50%_25%]" />
           <div>
             <p className="text-sm font-semibold text-bronze">مين أنا</p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">أحمد السقا</h2>

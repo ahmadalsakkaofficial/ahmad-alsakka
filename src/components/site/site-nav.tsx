@@ -50,7 +50,7 @@ export function SiteNav() {
       >
         <a href="#home" className="flex items-center gap-2.5 focus-ring rounded-md">
           <img
-            src="/images/ahmad-avatar.webp"
+            src="/images/ahmad-pro-avatar.webp"
             alt="أحمد السقا"
             width={36}
             height={36}

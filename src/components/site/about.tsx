@@ -102,7 +102,7 @@ export function AboutSection() {
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <img
-            src="/images/ahmad-seated.webp"
+            src="/images/ahmad-pro-seated.webp"
             alt="أحمد السقا"
             loading="lazy"
             width={900}
