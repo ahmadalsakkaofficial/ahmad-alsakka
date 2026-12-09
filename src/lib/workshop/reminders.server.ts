@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { brevo, emailShell, workshopCalendarUrl } from "./brevo.server";
 
 const w = siteConfig.workshop;
-type Kind = "day" | "hour" | "min10" | "live";
+type Kind = "day" | "today" | "hour" | "min10" | "live";
 const MIN = 60_000;
 
 const timesHtml = `<div style="background:#fff8e8;border-right:4px solid #F5B942;border-radius:10px;padding:14px 16px;margin:0 0 18px;line-height:2">
@@ -27,6 +27,18 @@ ${workshopCalendarUrl() ? `<p style="margin:0 0 14px">إذا لسا ما حطي�
 ${w.whatsappGroupUrl ? `<p style="margin:0 0 14px">لسا ما دخلت جروب الواتساب؟ رابط الندوة بينزل فيه كمان: <a href="${w.whatsappGroupUrl}" style="color:#1a9e4a;font-weight:bold">ادخل الجروب</a></p>` : ""}
 <p style="margin:0 0 14px">وجهّز سؤال واحد: <strong>شو أكتر سؤال بيسألوك ياه عملاءك أو مرضاك؟</strong> رح نشتغل عليه باللايف.</p>
 <p style="margin:0">بشوفك بكرا،<br>أحمد</p>`),
+    };
+  }
+  if (kind === "today") {
+    return {
+      subject: `اليوم منلتقي 🔥 احفظ رابط الدخول`,
+      html: emailShell(`
+<p style="margin:0 0 14px">هلا {{params.FIRST}}،</p>
+<p style="margin:0 0 14px">اليوم الندوة: <strong>${w.title}</strong></p>
+${timesHtml}
+${btn(link, "رابط الدخول للندوة")}
+<p style="margin:0 0 14px">ما رح ابعت تسجيل، فاحضرها لايف. وفوت قبل بخمس دقايق لحتى تلحق أول شي.</p>
+<p style="margin:0">بشوفك الليلة،<br>أحمد</p>`),
     };
   }
   if (kind === "hour") {
@@ -64,6 +76,7 @@ function dueKinds(now: number): Kind[] {
   const start = new Date(w.startIso).getTime();
   const due: Kind[] = [];
   if (now >= start - 24 * 60 * MIN && now < start - 90 * MIN) due.push("day");
+  if (w.meetingUrl && now >= start - 180 * MIN && now < start - 150 * MIN) due.push("today");
   if (w.meetingUrl && now >= start - 60 * MIN && now < start - 15 * MIN) due.push("hour");
   if (w.meetingUrl && now >= start - 12 * MIN && now < start) due.push("min10");
   if (w.meetingUrl && now >= start && now < start + 20 * MIN) due.push("live");
