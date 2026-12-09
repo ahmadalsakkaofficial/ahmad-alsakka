@@ -98,7 +98,7 @@ export function ProgramCheckout() {
         </button>
       )}
       <p className="mt-4 text-center text-sm text-cream/60">
-        الدفع آمن عن طريق Stripe · بطاقة، Apple Pay أو Google Pay · بدّك تقسّط؟ واتساب <span dir="ltr">+1 647-561-2817</span>
+        الدفع آمن عن طريق Stripe · بطاقة، Apple Pay أو Google Pay · الدفع صعب عليك؟ ابعتلي واتساب <span dir="ltr">+1 647-561-2817</span>
       </p>
     </div>
   );
