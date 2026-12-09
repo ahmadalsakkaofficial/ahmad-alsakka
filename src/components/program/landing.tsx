@@ -225,8 +225,8 @@ function MobileBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-bronze/30 bg-[color-mix(in_srgb,var(--ws-bg)_92%,transparent)] px-4 py-3 backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}>
-      <div className="flex items-center justify-between gap-3">
+    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-bronze/30 bg-[color-mix(in_srgb,var(--ws-bg)_92%,transparent)] px-4 py-3 backdrop-blur transition-transform ${show ? "translate-y-0" : "translate-y-full"}`}>
+      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
         <div className="text-start leading-tight">
           <p className="font-latin text-2xl font-bold text-bronze" dir="ltr">${p.price}</p>
           <p className="text-xs text-cream/70">التسجيل بيسكّر {p.closesLabel}</p>
@@ -476,10 +476,11 @@ export function ProgramLanding() {
             <p className="text-sm font-semibold text-bronze">مين أنا</p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">أحمد السقا</h2>
             <ul className="mt-6 space-y-3 text-lg leading-[1.8] text-cream/85">
-              <li>• درست صيدلة… وما اشتغلت ولا يوم صيدلي</li>
+              <li>• درست صيدلة، بس شغفي كان بالإعلام، فحوّلت وتخصصت بالإعلان</li>
+              <li>• ماجستير إدارة الأعمال من جامعة Carleton</li>
+              <li>• جريدة البيان · MotionArabia بدبي · وثائقيات للجزيرة</li>
               <li>• قناة يوتيوب وصلت لأكتر من 60 ألف مشترك</li>
-              <li>• جريدة البيان · MotionArabia بدبي · وثائقي للجزيرة</li>
-              <li>• أكتر من 12 سنة ورا الكاميرا، عم خلّي غيري يبيّن</li>
+              <li>• أكتر من 12 سنة ورا الكاميرا</li>
             </ul>
           </div>
         </div>
