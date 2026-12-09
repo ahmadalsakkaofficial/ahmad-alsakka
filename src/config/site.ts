@@ -55,6 +55,8 @@ export const siteConfig = {
     servicePrice: "9,000",
     /** Founding price holds until registration closes. */
     closesLabel: "الأحد 13 ديسمبر",
+    /** Registration closes: Sun Dec 13, 23:59 KSA. Drives the countdown. */
+    closesIso: "2026-12-13T20:59:00Z",
     /** Payment link (Stripe or Skool). Empty = the buy buttons point to the free workshop instead. */
     checkoutUrl: "https://buy.stripe.com/00wfZg0M81mGdXR1A79Ve00",
     /** Private Skool group. Buyers press Join and answer the payment-email question; Ahmad approves. */

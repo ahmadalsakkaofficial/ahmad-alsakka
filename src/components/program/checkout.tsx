@@ -94,11 +94,13 @@ export function ProgramCheckout() {
           disabled={st.s === "loading"}
           className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] disabled:opacity-70"
         >
-          {st.s === "loading" ? "لحظة…" : `ادفع هون · ${p.price}$`}
+          {st.s === "loading" ? "لحظة…" : `أكمل الدفع · ${p.price}$`}
         </button>
       )}
       <p className="mt-4 text-center text-sm text-cream/60">
-        الدفع آمن عن طريق Stripe · بطاقة، Apple Pay أو Google Pay · الدفع صعب عليك؟ ابعتلي واتساب <span dir="ltr">+1 647-561-2817</span>
+        الدفع آمن عن طريق Stripe · بطاقة، Apple Pay أو Google Pay
+        <br />
+        إذا واجهتك أي مشكلة بالدفع، تواصل معنا على الواتساب <span dir="ltr">+1 647-561-2817</span>
       </p>
     </div>
   );

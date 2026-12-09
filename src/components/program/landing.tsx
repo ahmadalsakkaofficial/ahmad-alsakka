@@ -68,9 +68,8 @@ const fits = [
   "عندك خبرة بمجالك وما حدا بيعرف عنها أونلاين",
   "بلّشت محتوى ووقفت، أو ما بلّشت أبداً",
   "دكتور، محامي، مستشار، صاحب شركة، أو موظف بدّه يكبّر اسمه",
-  "مستعد تعطي تقريباً ساعة باليوم لمدة أسبوعين",
 ];
-const notFits = ["بدّك تصير انفلونسر أو تجيب متابعين وبس", "بدّك حدا يعمل الشغل عنك (هاد إله خدمة تانية)", "ما عندك وقت أبداً هالأسبوعين"];
+const notFits = ["بدّك تصير انفلونسر أو تجيب متابعين وبس", "بدّك حدا يعمل الشغل عنك (هاد إله خدمة تانية)"];
 
 const faqs = [
   { q: "إمتى بيبلش وإمتى بيخلص؟", a: `${p.datesLabel}. واللايفات الأربعة: ${lives.join("، ")}، بوقت المسا حسب توقيت الخليج.` },
@@ -141,6 +140,68 @@ function ProofImg({ src, alt, className = "" }: { src: string; alt: string; clas
   return <img src={`/images/proof/${src}.webp`} alt={alt} loading="lazy" className={`rounded-[14px] border border-white/10 object-cover shadow-[0_20px_50px_-25px_rgba(0,0,0,0.8)] ${className}`} />;
 }
 
+function useCloseCountdown() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  if (!p.closesIso || now === null) return null;
+  const diff = new Date(p.closesIso).getTime() - now;
+  if (diff <= 0) return null;
+  return { d: Math.floor(diff / 86400000), h: Math.floor(diff / 3600000) % 24, m: Math.floor(diff / 60000) % 60, s: Math.floor(diff / 1000) % 60 };
+}
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+function Ticker() {
+  const cd = useCloseCountdown();
+  const items = [
+    "🔴 التسجيل مفتوح · الدفعة المؤسِّسة",
+    `${p.name} · ${p.datesLabel}`,
+    cd ? `⏳ التسجيل بيسكّر بعد ${cd.d} يوم و${pad2(cd.h)}:${pad2(cd.m)}:${pad2(cd.s)}` : `⏳ التسجيل بيسكّر ${p.closesLabel}`,
+    `${p.price}$ · دفعة وحدة`,
+    "سجّل مكانك هلّق ←",
+  ];
+  const row = (
+    <div className="flex shrink-0 items-center gap-10 pe-10">
+      {items.map((t, i) => (
+        <span key={i} className="whitespace-nowrap">{t}</span>
+      ))}
+    </div>
+  );
+  return (
+    <a href="#checkout" onClick={(e) => { e.preventDefault(); openCheckout(); }} className="ticker block overflow-hidden bg-bronze py-3 text-sm font-bold text-[var(--ws-bg)] sm:text-base" aria-label="سجّل بالبرنامج">
+      <div className="ticker-track flex w-max">{row}{row}{row}{row}</div>
+    </a>
+  );
+}
+
+function CloseCountdown({ className = "" }: { className?: string }) {
+  const cd = useCloseCountdown();
+  if (!cd) return null;
+  const parts = [
+    { v: cd.d, l: "يوم" },
+    { v: cd.h, l: "ساعة" },
+    { v: cd.m, l: "دقيقة" },
+    { v: cd.s, l: "ثانية" },
+  ];
+  return (
+    <div className={className} aria-label="الوقت الباقي لسكرة التسجيل">
+      <p className="text-sm font-medium text-cream/60">باقي على سكرة التسجيل ({p.closesLabel})</p>
+      <div className="mt-3 flex justify-center gap-3" dir="ltr">
+        {[...parts].reverse().map((x) => (
+          <div key={x.l} className="w-[4.6rem] rounded-[14px] border border-bronze/35 bg-white/[0.04] py-3 text-center shadow-[0_10px_30px_-18px_rgba(var(--acc),0.9)]">
+            <div className="font-latin text-2xl font-bold tabular-nums text-cream">{pad2(x.v)}</div>
+            <div className="text-xs text-cream/60">{x.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ProgramLanding() {
   useEffect(() => {
     trackMetaEvent("ViewContent", { content_name: "program-14-days", value: Number(p.price), currency: "USD" });
@@ -148,6 +209,8 @@ export function ProgramLanding() {
 
   return (
     <main data-ws-theme className="ws-theme min-h-screen overflow-hidden bg-[var(--ws-bg)] text-cream">
+      <Ticker />
+
       {/* 1. Hero */}
       <section className="relative px-5 pt-12 pb-12 sm:px-8 sm:pt-16">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
@@ -171,6 +234,7 @@ export function ProgramLanding() {
           <div className="mt-8">
             <BuyButton />
           </div>
+          <CloseCountdown className="mt-8" />
           <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-cream/80">
             {["مستشار هجرة وصل لـ 1.5M مشاهدة", "أكتر من 60 ألف مشترك على يوتيوب", "12 سنة ورا الكاميرا"].map((x) => (
               <li key={x} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">✓ {x}</li>
@@ -248,20 +312,19 @@ export function ProgramLanding() {
               </div>
             </div>
             <div className="rounded-[22px] border border-white/10 bg-white/[0.03] p-6 sm:p-8">
-              <p className="text-sm font-semibold text-bronze">رسالة من صديقي محمود</p>
+              <p className="text-sm font-semibold text-bronze">رسالة من عميلنا محمود</p>
               <h3 className="mt-2 text-xl font-bold">ديسمبر عادةً شهر ميت عنده… وصار تقريباً fully booked</h3>
               <ProofImg src="mahmoud" alt="رسالة واتساب من محمود عن زيادة الحجوزات" className="mt-6 w-full object-contain" />
             </div>
           </div>
 
           <h3 className="mt-14 text-center text-xl font-bold sm:text-2xl">شو صار مع ناس طبّقوا فعلاً</h3>
-          <p className="mt-2 text-center text-sm text-cream/55">رسائل حقيقية، بدون اسم ولا صورة</p>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {stories.map((s) => (
               <li key={s.img} onMouseMove={glowMove} className="glow-card flex flex-col rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
                 <p className="text-sm font-semibold text-bronze">{s.who}</p>
                 <p className="mt-2 text-base leading-[1.85] text-cream/85">{s.t}</p>
-                <ProofImg src={s.img} alt="رسالة حقيقية من العميل، بدون اسم ولا صورة" className="mt-5 w-full object-contain" />
+                <ProofImg src={s.img} alt="رسالة من عميل" className="mt-5 w-full object-contain" />
               </li>
             ))}
           </ul>
@@ -332,6 +395,16 @@ export function ProgramLanding() {
         </div>
       </section>
 
+      {/* 6b. Reach */}
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto w-full max-w-3xl text-center">
+          <p className="text-sm font-semibold text-bronze">تخيّل</p>
+          <h2 className="mt-2 text-2xl leading-[1.5] font-bold text-cream sm:text-4xl">هيك عدد ناس عم يشوفوك كل شهر</h2>
+          <ProofImg src="insta-550k" alt="لوحة إنستغرام: 550.3K مشاهدة بآخر 30 يوم" className="mx-auto mt-8 w-full max-w-xl object-contain" />
+          <p className="mx-auto mt-6 max-w-2xl text-xl leading-[1.8] text-cream/85">بدل 10 أو 20 شخص بس عم يحكوا عنك ويبعتولك عملاء</p>
+        </div>
+      </section>
+
       {/* 7. About */}
       <section className="px-5 py-16 sm:px-8">
         <div className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.3fr]">
@@ -345,7 +418,6 @@ export function ProgramLanding() {
               <li>• جريدة البيان · MotionArabia بدبي · وثائقي للجزيرة</li>
               <li>• أكتر من 12 سنة ورا الكاميرا، عم خلّي غيري يبيّن</li>
             </ul>
-            <ProofImg src="insta-550k" alt="لوحة إنستغرام: 550.3K مشاهدة بآخر 30 يوم" className="mt-6 w-full object-contain" />
           </div>
         </div>
       </section>
@@ -412,6 +484,7 @@ export function ProgramLanding() {
             </div>
             <div className="mt-6 font-latin text-7xl font-bold text-bronze" dir="ltr">${p.price}</div>
             <p className="mt-2 text-base text-cream/70">دفعة وحدة · التسجيل بيسكّر {p.closesLabel}</p>
+            <CloseCountdown className="mt-6" />
 
             <div className="mt-6 rounded-[16px] border border-[#5BD38A]/40 bg-[#5BD38A]/10 p-5 text-start">
               <p className="font-bold text-[#5BD38A]">ضمان: اشتغل وشوف</p>
