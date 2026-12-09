@@ -40,6 +40,15 @@ const blockers = [
   { q: "ما عندي وقت", a: "يوم تصوير واحد بالشهر، وسكربتات جاهزة" },
 ];
 
+const outcomes = [
+  { t: "جملتك جاهزة", d: "جملة وحدة بتقول مين إنت وشو بتعمل، بيفهمها أي حدا بيفتح حسابك" },
+  { t: "أفكار شهر كامل", d: "من الأسئلة يلي عملائك بيسألوك ياها كل يوم" },
+  { t: "سكربتات بطريقة حكيك", d: "مكتوبة وجاهزة للتصوير، وكل واحد بيبلش بهوك بيوقّف الناس" },
+  { t: "فيديوهات الشهر مصوّرة", d: "بيوم تصوير واحد، وبالموبايل" },
+  { t: "حسابك مرتّب", d: "البايو، والبوستات المثبّتة، وشو بيلاقي العميل لما يفوت على حسابك" },
+  { t: "خطة لتكمّل بعدها", d: "يوم ثابت بالأسبوع، لحتى ما توقف أول ما ينضغط شغلك" },
+];
+
 const stories = [
   { img: "client-1", who: "مستشار", t: "بوست واحد جاب فوق 100K مشاهدة، ومنه إجاه 11 عميل، كل واحد بـ5,000$" },
   { img: "client-2", who: "موظف", t: "كان عم ينزّل محتوى ليترك شغله. الإدارة شافت خبرته: رفّعوه لمدير، وزادوا راتبه، وصار الوجه الإعلامي للشركة" },
@@ -202,6 +211,34 @@ function CloseCountdown({ className = "" }: { className?: string }) {
   );
 }
 
+function MobileBar() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.getElementById("checkout");
+      const r = el?.getBoundingClientRect();
+      const inCheckout = r ? r.top < window.innerHeight && r.bottom > 0 : false;
+      setShow(window.scrollY > 500 && !inCheckout);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-bronze/30 bg-[color-mix(in_srgb,var(--ws-bg)_92%,transparent)] px-4 py-3 backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}>
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-start leading-tight">
+          <p className="font-latin text-2xl font-bold text-bronze" dir="ltr">${p.price}</p>
+          <p className="text-xs text-cream/70">التسجيل بيسكّر {p.closesLabel}</p>
+        </div>
+        <button type="button" onClick={openCheckout} className="focus-ring rounded-[12px] bg-bronze px-6 py-3 text-base font-bold text-[var(--ws-bg)]">
+          سجّل هلّق
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function ProgramLanding() {
   useEffect(() => {
     trackMetaEvent("ViewContent", { content_name: "program-14-days", value: Number(p.price), currency: "USD" });
@@ -215,6 +252,14 @@ export function ProgramLanding() {
       <section className="relative px-5 pt-12 pb-12 sm:px-8 sm:pt-16">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
         <div className="relative mx-auto w-full max-w-4xl text-center">
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <img src="/images/ahmad-suit.webp" alt="أحمد السقا" className="h-11 w-11 rounded-full border border-bronze/50 object-cover object-top" />
+            <p className="text-start text-sm leading-[1.6] text-cream/80 sm:text-base">
+              <span className="font-bold text-cream">أحمد السقا</span>
+              <br />
+              12 سنة ورا الكاميرا · أكتر من 60 ألف مشترك على يوتيوب
+            </p>
+          </div>
           <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
             الدفعة المؤسِّسة · برنامج لايف 14 يوم · {p.datesLabel}
           </p>
@@ -236,8 +281,26 @@ export function ProgramLanding() {
           </div>
           <CloseCountdown className="mt-8" />
           <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-cream/80">
-            {["مستشار هجرة وصل لـ 1.5M مشاهدة", "أكتر من 60 ألف مشترك على يوتيوب", "12 سنة ورا الكاميرا"].map((x) => (
+            {["عميلي مستشار هجرة وصل لـ 1.5M مشاهدة", "4 لايفات معي", "ضمان أول 7 أيام"].map((x) => (
               <li key={x} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">✓ {x}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 1b. What you'll have */}
+      <section className="px-5 py-14 sm:px-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <Title a="شو رح يكون عندك" b="بآخر 14 يوم" />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {outcomes.map((o) => (
+              <li key={o.t} onMouseMove={glowMove} className="glow-card flex gap-4 rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
+                <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-bronze text-base font-bold text-[var(--ws-bg)]">✓</span>
+                <div>
+                  <h3 className="text-lg font-bold text-cream">{o.t}</h3>
+                  <p className="mt-1 text-base leading-[1.8] text-cream/75">{o.d}</p>
+                </div>
+              </li>
             ))}
           </ul>
         </div>
@@ -507,7 +570,7 @@ export function ProgramLanding() {
       </section>
 
       {/* 11. Close */}
-      <section className="px-5 pt-6 pb-24 sm:px-8">
+      <section className="px-5 pt-6 pb-32 sm:px-8 sm:pb-24">
         <div className="mx-auto w-full max-w-3xl text-center">
           <p className="text-2xl leading-[1.7] font-bold sm:text-3xl">
             الناس ما رح تعرف قديش إنت شاطر…
@@ -520,6 +583,7 @@ export function ProgramLanding() {
           </div>
         </div>
       </section>
+      <MobileBar />
     </main>
   );
 }
