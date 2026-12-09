@@ -161,7 +161,7 @@ function Ticker() {
     "🔴 التسجيل مفتوح · الدفعة المؤسِّسة",
     `${p.name} · ${p.datesLabel}`,
     cd ? `⏳ التسجيل بيسكّر بعد ${cd.d} يوم و${pad2(cd.h)}:${pad2(cd.m)}:${pad2(cd.s)}` : `⏳ التسجيل بيسكّر ${p.closesLabel}`,
-    `${p.price}$ · دفعة وحدة`,
+    `استثمر بمستقبلك · ${p.price}$`,
     "سجّل مكانك هلّق ←",
   ];
   const row = (
@@ -483,7 +483,7 @@ export function ProgramLanding() {
               <span className="font-latin text-cream/60 line-through decoration-bronze/70" dir="ltr">${fmt(stackTotal)}</span>
             </div>
             <div className="mt-6 font-latin text-7xl font-bold text-bronze" dir="ltr">${p.price}</div>
-            <p className="mt-2 text-base text-cream/70">دفعة وحدة · التسجيل بيسكّر {p.closesLabel}</p>
+            <p className="mt-2 text-base text-cream/70">التسجيل بيسكّر {p.closesLabel}</p>
             <CloseCountdown className="mt-6" />
 
             <div className="mt-6 rounded-[16px] border border-[#5BD38A]/40 bg-[#5BD38A]/10 p-5 text-start">
