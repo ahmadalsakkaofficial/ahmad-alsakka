@@ -197,8 +197,8 @@ function CloseCountdown({ className = "" }: { className?: string }) {
     { v: cd.s, l: "ثانية" },
   ];
   return (
-    <div className={className} aria-label="الوقت الباقي لسكرة التسجيل">
-      <p className="text-sm font-medium text-cream/60">باقي على سكرة التسجيل ({p.closesLabel})</p>
+    <div className={className} aria-label="الوقت الباقي لانتهاء التسجيل">
+      <p className="text-sm font-medium text-cream/60">باقي على انتهاء التسجيل ({p.closesLabel})</p>
       <div className="mt-3 flex justify-center gap-3" dir="ltr">
         {[...parts].reverse().map((x) => (
           <div key={x.l} className="w-[4.6rem] rounded-[14px] border border-bronze/35 bg-white/[0.04] py-3 text-center shadow-[0_10px_30px_-18px_rgba(var(--acc),0.9)]">
