@@ -35,7 +35,7 @@ export const siteConfig = {
     /** WhatsApp group for registrants (reminders + live link). Empty = hide the join step. */
     whatsappGroupUrl: "https://chat.whatsapp.com/FLOwYmwHyi29LMKAEHvg8u",
     /** Zoom (or live) join link. Empty = reminder emails say the link is coming. */
-    meetingUrl: "",
+    meetingUrl: "https://us06web.zoom.us/j/81548067231?pwd=XJVQlcOtXF2y0uVHjfc7Eagopsu9X0.1",
     /** Short invite video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
     videoUrl: "https://www.youtube-nocookie.com/embed/CkqLrYHbhOc?rel=0&modestbranding=1&playsinline=1",
     /** Brevo contact list name for this workshop (created automatically if missing). */
