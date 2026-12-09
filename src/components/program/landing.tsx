@@ -471,7 +471,7 @@ export function ProgramLanding() {
       {/* 7. About */}
       <section className="px-5 py-16 sm:px-8">
         <div className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.3fr]">
-          <img src="/images/ahmad-pro-talk.webp" alt="أحمد السقا" loading="lazy" className="mx-auto aspect-[4/5] w-full max-w-sm rounded-[24px] object-cover object-[50%_25%]" />
+          <img src="/images/ahmad-pro-watch.webp" alt="أحمد السقا" loading="lazy" className="mx-auto aspect-[4/5] w-full max-w-sm rounded-[24px] object-cover object-[50%_40%]" />
           <div>
             <p className="text-sm font-semibold text-bronze">مين أنا</p>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">أحمد السقا</h2>
