@@ -62,7 +62,7 @@ export const siteConfig = {
     /** Private Skool group. Buyers press Join and answer the payment-email question; Ahmad approves. */
     skoolJoinUrl: "https://www.skool.com/expertise-online-ahmad-sakka-9155/about",
     /** Sales video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
-    videoUrl: "https://www.youtube-nocookie.com/embed/MGx6Pv2shAg?rel=0&modestbranding=1&playsinline=1",
+    videoUrl: "https://www.youtube-nocookie.com/embed/Jc2y_BozxvQ?rel=0&modestbranding=1&playsinline=1",
   },
   location: "كندا",
   primaryAudience: "أصحاب المهن والخدمات العرب",
