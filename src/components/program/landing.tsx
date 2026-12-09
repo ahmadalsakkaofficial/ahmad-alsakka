@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { trackMetaEvent } from "@/lib/authority-engine/analytics";
 import { ProgramCheckout, openCheckout } from "@/components/program/checkout";
+import { logos } from "@/components/site/logos";
 
 const p = siteConfig.program;
 
@@ -283,6 +284,20 @@ export function ProgramLanding() {
           <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-cream/80">
             {["عميلي مستشار هجرة وصل لـ 1.5M مشاهدة", "4 لايفات معي", "ضمان أول 7 أيام"].map((x) => (
               <li key={x} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5">✓ {x}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 1a. Logos */}
+      <section className="border-y border-white/10 bg-white/[0.02] px-5 py-10 sm:px-8">
+        <div className="mx-auto w-full max-w-5xl text-center">
+          <p className="text-base font-semibold text-cream/80">اشتغلت مع عيادات وشركات ومؤسسات بين الإمارات وكندا</p>
+          <ul className="mt-8 grid grid-cols-3 items-center gap-x-6 gap-y-7 sm:grid-cols-5">
+            {logos.map((l) => (
+              <li key={l.src} className="flex h-12 items-center justify-center">
+                <img src={l.src} alt={l.name} title={l.name} loading="lazy" className="max-h-10 w-auto max-w-[110px] object-contain opacity-60 brightness-0 invert transition-opacity hover:opacity-100" />
+              </li>
             ))}
           </ul>
         </div>

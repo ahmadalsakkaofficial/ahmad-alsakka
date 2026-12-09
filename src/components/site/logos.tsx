@@ -1,4 +1,4 @@
-const logos = [
+export const logos = [
   { src: "/logos/apple-dental.png", name: "Apple Dental Centre" },
   { src: "/logos/wafa-dental.png", name: "Wafa Dental Center" },
   { src: "/logos/ipg.png", name: "IPG Chartered Professional Accountants" },
