@@ -2,7 +2,11 @@ import { siteConfig } from "@/config/site";
 import { brevo, emailShell, workshopCalendarUrl } from "./brevo.server";
 
 const w = siteConfig.workshop;
-type Kind = "day" | "today" | "hour" | "min10" | "live";
+type Kind = "day" | "today" | "hour" | "min10" | "live" | "gift";
+
+// Dec 10 webinar gift: attendees who stayed 45+ minutes (Zoom report matched to registrations).
+const GIFT_FOLDER = "https://drive.google.com/drive/folders/17tICxDQpDCegWXtA_MG8TXywSW63GLaf?usp=sharing";
+const GIFT_EMAILS = new Set<string>((["ibrahimelkilany932@gmail.com", "roqaiasadaf@gmail.com", "hazem.askor@gmail.com", "hazemaljajeh23@gmail.com", "rirrrs@gmail.com", "hadi.kaskas@gmail.com", "monaelgammal2023@gmail.com", "369manal111@businesskids.com", "njalamri1@gmail.com", "soos50922@gmail.com", "sahar.idriss@gmail.com", "saharabdelhadi2005@gmail.com", "mahfouz.marwa@yahoo.com", "marwashaa2018@gmail.com", "zainabj20144@gmail.com", "zeinoba.me@gmail.com", "saleematfah@hotmail.com", "huda.khoder@gmail.com", "fadifofo79@gmail.com", "newghalia@gmail.com", "saeed2000ao@gmail.com", "sheikhsaeed.eman@gmail.com", "ahmedashraf2162021@gmail.com", "nafa7711@gmail.com", "rnoooo127@gmail.com", "abualfarajmo@gmail.com", "osmanelgendy96@gmail.com", "ahbhikmat@gmail.com", "waheebsd@gmail.com", "asmaabubakr85@gmail.com", "badralqam@gmail.com", "sima.kanawati@gmail.com", "muhammad.alshaar87@gmail.com", "ramhyasaki94@gmail.com", "harounelbahrawy@gmail.com", "info@wfrlee.com", "ahmad.bilal@icloud.com", "walid.abid2@gmail.com", "mm.elnagar@gmail.com", "bennouroumaima7@gmail.com", "hababelnour@gmail.com", "houda_nour371@hotmail.com", "tareq.72@live.com", "tariqsyk@gmail.com", "monaomat907@gmail.com", "mab611@hotmail.com", "asmaa.elhamamsy2012@yahoo.com", "asmaa.elkilany@yahoo.com", "shahadwalled@gmail.com"] as string[]).map((e) => e.toLowerCase()));
 const MIN = 60_000;
 
 const timesHtml = `<div style="background:#fff8e8;border-right:4px solid #F5B942;border-radius:10px;padding:14px 16px;margin:0 0 18px;line-height:2">
@@ -63,6 +67,19 @@ ${btn(link, "ادخل للندوة")}
 <p style="margin:0">أحمد</p>`),
     };
   }
+  if (kind === "gift") {
+    return {
+      subject: `هديتك من الندوة 🎁 بنك الهوكات وورقة العمل`,
+      html: emailShell(`
+<p style="margin:0 0 14px">أهلاً {{params.FIRST}}،</p>
+<p style="margin:0 0 14px">شكراً إنك ضليت معنا بالندوة 🙏<br>متل ما وعدت، هي الهدية: <strong>بنك الهوكات</strong> (30 جملة أولى جاهزة لمجالك)، و<strong>ورقة العمل للأنظمة السبعة</strong>.</p>
+${btn(GIFT_FOLDER, "افتح الملفين")}
+<p style="margin:0 0 14px">خطوة وحدة بس اعملها اليوم: اكتب جملتك، مين بتساعد وبشو وليش إنت.</p>
+<p style="margin:0 0 14px">وإذا بدك نكمّل سوا 14 يوم، برنامج «خبرتك أونلاين» بيبلّش 13 ديسمبر، والتسجيل بينتهي الأحد 13 ديسمبر:<br><a href="https://ahmad-alsakka.com/program" style="color:#b7841f">ahmad-alsakka.com/program</a></p>
+<p style="margin:0 0 14px">أي سؤال، ابعتلي واتساب: <span dir="ltr">+1 647-561-2817</span></p>
+<p style="margin:0">أحمد</p>`),
+    };
+  }
   return {
     subject: `بلّشنا هلّق 🔴 فوت`,
     html: emailShell(`
@@ -80,6 +97,7 @@ function dueKinds(now: number): Kind[] {
   if (w.meetingUrl && now >= start - 60 * MIN && now < start - 15 * MIN) due.push("hour");
   if (w.meetingUrl && now >= start - 12 * MIN && now < start) due.push("min10");
   if (w.meetingUrl && now >= start && now < start + 20 * MIN) due.push("live");
+  if (now >= start + 120 * MIN && now < start + 48 * 60 * MIN) due.push("gift");
   return due;
 }
 
@@ -101,6 +119,7 @@ export async function runWorkshopTick(now = Date.now()) {
     const todo = ((regs ?? []) as { event_id: string; name: string; email: string }[]).filter((r) => {
       const key = r.email.trim().toLowerCase();
       if (done.has(r.event_id) || seen.has(key)) return false;
+      if (kind === "gift" && !GIFT_EMAILS.has(key)) return false;
       seen.add(key);
       return true;
     });
