@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { trackMetaEvent } from "@/lib/authority-engine/analytics";
-import { ProgramCheckout, openCheckout } from "@/components/program/checkout";
+import { CheckoutSheet, ProgramCheckout, openCheckout } from "@/components/program/checkout";
 import { logos } from "@/components/site/logos";
 
 const p = siteConfig.program;
@@ -170,7 +170,7 @@ function Ticker() {
   const items = [
     "🔴 التسجيل مفتوح · الدفعة المؤسِّسة",
     `${p.name} · ${p.datesLabel}`,
-    cd ? `⏳ التسجيل بيسكّر بعد ${cd.d} يوم و${pad2(cd.h)}:${pad2(cd.m)}:${pad2(cd.s)}` : `⏳ التسجيل بيسكّر ${p.closesLabel}`,
+    cd ? `⏳ التسجيل بينتهي بعد ${cd.d} يوم و${pad2(cd.h)}:${pad2(cd.m)}:${pad2(cd.s)}` : `⏳ التسجيل بينتهي ${p.closesLabel}`,
     `استثمر بمستقبلك · ${p.price}$`,
     "سجّل مكانك هلّق ←",
   ];
@@ -230,7 +230,7 @@ function MobileBar() {
       <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
         <div className="text-start leading-tight">
           <p className="font-latin text-2xl font-bold text-bronze" dir="ltr">${p.price}</p>
-          <p className="text-xs text-cream/70">التسجيل بيسكّر {p.closesLabel}</p>
+          <p className="text-xs text-cream/70">التسجيل بينتهي {p.closesLabel}</p>
         </div>
         <button type="button" onClick={() => openCheckout()} className="focus-ring rounded-[12px] bg-bronze px-6 py-3 text-base font-bold text-[var(--ws-bg)]">
           سجّل هلّق
@@ -562,7 +562,7 @@ export function ProgramLanding() {
               <span className="font-latin text-cream/60 line-through decoration-bronze/70" dir="ltr">${fmt(stackTotal)}</span>
             </div>
             <div className="mt-6 font-latin text-7xl font-bold text-bronze" dir="ltr">${p.price}</div>
-            <p className="mt-2 text-base text-cream/70">التسجيل بيسكّر {p.closesLabel}</p>
+            <p className="mt-2 text-base text-cream/70">التسجيل بينتهي {p.closesLabel}</p>
             <CloseCountdown className="mt-6" />
 
             <div className="mt-6 rounded-[16px] border border-[#5BD38A]/40 bg-[#5BD38A]/10 p-5 text-start">
@@ -611,6 +611,7 @@ export function ProgramLanding() {
         </div>
       </section>
       <MobileBar />
+      <CheckoutSheet />
     </main>
   );
 }
