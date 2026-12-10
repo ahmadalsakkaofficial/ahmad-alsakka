@@ -542,7 +542,7 @@ export function ProgramLanding() {
             <p className="mt-4 text-base text-bronze">عميل واحد بيغطي سعر برنامج قد يغيّر مستقبلك</p>
           </div>
 
-          <div className="grid items-start gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 [&>*]:min-w-0">
           <div className="glow-card glow-card--always rounded-[24px] lg:col-start-1 lg:row-start-1 border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-7 text-center shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-10">
             <p className="text-sm font-semibold text-bronze">الدفعة المؤسِّسة · {p.datesLabel}</p>
             <h2 className="mt-2 text-3xl font-bold text-cream">{p.name}</h2>

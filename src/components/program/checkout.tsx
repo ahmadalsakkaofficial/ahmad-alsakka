@@ -23,7 +23,7 @@ function goToPay() {
     const el = document.getElementById("pay");
     if (!el) return;
     const top = el.getBoundingClientRect().top;
-    if (Math.abs(top - 16) > 24) window.scrollTo({ top: window.scrollY + top - 16, behavior: "auto" });
+    if (Math.abs(top - 16) > 24) window.scrollTo({ top: window.scrollY + top - 16, behavior: "instant" as ScrollBehavior });
   };
   align();
   for (const ms of [150, 400, 800, 1300, 2000]) window.setTimeout(align, ms);
@@ -105,7 +105,7 @@ export function CheckoutPanel() {
   const price = tierPrice(tier);
 
   return (
-    <div id="pay" className="scroll-mt-4 rounded-[24px] border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-3 shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-5">
+    <div id="pay" className="-mx-3 min-w-0 scroll-mt-4 rounded-[24px] border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-2 sm:mx-0 shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-5">
       <p className="px-2 pt-2 text-center text-xl font-bold text-cream">ادفع وسجّل مكانك</p>
       <div className="mt-4 grid grid-cols-2 gap-2 rounded-[16px] bg-white/[0.06] p-1.5" role="tablist" aria-label="اختار الخطة">
         {(["core", "vip"] as Tier[]).map((t) => (
@@ -127,7 +127,7 @@ export function CheckoutPanel() {
 
       <div className="mt-4">
         {st.s === "ready" ? (
-          <div className="overflow-hidden rounded-[16px] bg-white p-1 sm:p-3" dir="ltr">
+          <div className="min-w-0 overflow-hidden rounded-[16px] bg-white sm:p-3" dir="ltr">
             <st.l.Provider key={st.l.clientSecret} stripe={st.l.stripe} options={{ clientSecret: st.l.clientSecret }}>
               <st.l.Checkout />
             </st.l.Provider>
