@@ -14,7 +14,19 @@ const tierPrice = (t: Tier) => (t === "vip" ? p.vipPrice : p.price);
 export function openCheckout(tier: Tier = "core") {
   trackMetaEvent("InitiateCheckout", { content_name: tier === "vip" ? "program-vip" : "program-14-days", value: Number(tierPrice(tier)), currency: "USD" });
   window.dispatchEvent(new CustomEvent(OPEN_CHECKOUT, { detail: tier }));
-  document.getElementById("pay")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  goToPay();
+}
+
+/** Jump to the payment form, and keep correcting for a moment while images and the form load and move the page. */
+function goToPay() {
+  const align = () => {
+    const el = document.getElementById("pay");
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (Math.abs(top - 16) > 24) window.scrollTo({ top: window.scrollY + top - 16, behavior: "auto" });
+  };
+  align();
+  for (const ms of [150, 400, 800, 1300, 2000]) window.setTimeout(align, ms);
 }
 
 type Loaded = {
