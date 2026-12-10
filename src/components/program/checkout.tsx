@@ -117,7 +117,7 @@ export function CheckoutSheet() {
       <div className="flex max-h-[100dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-[22px] bg-[var(--ws-bg)] text-cream shadow-2xl sm:max-h-[92vh] sm:rounded-[22px] sm:border sm:border-white/10">
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
           <div className="min-w-0 text-start">
-            <p className="truncate text-base font-bold">{tierLabel(tier)}</p>
+            <p dir="rtl" className="truncate text-base font-bold">{tierLabel(tier)}</p>
             <p className="mt-0.5 text-sm text-cream/65">
               <span className="font-latin font-bold text-bronze" dir="ltr">${price}</span>
               {tier === "core" ? " · ضمان أول 7 أيام" : ""}
@@ -175,6 +175,7 @@ export function ProgramCheckout({ tier = "core" }: { tier?: Tier }) {
       <button
         type="button"
         onClick={() => openCheckout(tier)}
+        dir="rtl"
         className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)]"
       >
         {tier === "vip" ? `بدّي VIP · ${price}$` : `أكمل الدفع · ${price}$`}
