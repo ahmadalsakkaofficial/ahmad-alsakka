@@ -2,7 +2,13 @@ import { siteConfig } from "@/config/site";
 import { brevo, emailShell, workshopCalendarUrl } from "./brevo.server";
 
 const w = siteConfig.workshop;
-type Kind = "day" | "today" | "hour" | "min10" | "live" | "gift";
+type Kind = "day" | "today" | "hour" | "min10" | "live" | "gift" | "replay_absent" | "replay_attended";
+
+// Dec 10 webinar replay: absent registrants get it right away, attendees on Dec 11 at 9am KSA.
+const REPLAY_URL = "https://us06web.zoom.us/rec/share/EJBxxv49NJNtAdQbON1g2REMO2y0-k8dgLnW_7STpwcr-f2u9NN4_vJBQjswBjmZ.QK_pxEpS5uS79y-o";
+const REPLAY_PASS = "pC2+A8F0";
+const REPLAY_ATTENDED_AT = Date.parse("2026-12-11T06:00:00Z");
+const ATTENDED = new Set<string>(["369manal111@businesskids.com", "abualfarajmo@gmail.com", "ahbhikmat@gmail.com", "ahmad.bilal@icloud.com", "ahmedashraf2162021@gmail.com", "asmaa.elhamamsy2012@yahoo.com", "asmaa.elkilany@yahoo.com", "asmaabubakr85@gmail.com", "asmaalmamari1999@gmail.com", "asmaarzq4@gmail.com", "badralqam@gmail.com", "bennouroumaima7@gmail.com", "fadifofo79@gmail.com", "h.ibraheem14@outlook.com", "hababelnour@gmail.com", "hadi.kaskas@gmail.com", "haroon.ad3ye@gmail.com", "harounelbahrawy@gmail.com", "hazem.askor@gmail.com", "hazemaljajeh23@gmail.com", "hebamuadamani@gmail.com", "houda_nour371@hotmail.com", "huda.khoder@gmail.com", "ibrahimelkilany932@gmail.com", "info@wfrlee.com", "mab611@hotmail.com", "mahfouz.marwa@yahoo.com", "marwashaa2018@gmail.com", "mm.elnagar@gmail.com", "mohamed_raiyan310@yahoo.com", "mohammedibrahim1790@gmail.com", "mohammednawar369@gmail.com", "monaelgammal2023@gmail.com", "monaomat907@gmail.com", "mr.aseel@live.com", "muhammad.alshaar87@gmail.com", "mzainy@wraptixautospa.ca", "nafa7711@gmail.com", "newghalia@gmail.com", "njalamri1@gmail.com", "osmanelgendy96@gmail.com", "ramhyasaki94@gmail.com", "rirrrs@gmail.com", "rnoooo127@gmail.com", "roqaiasadaf@gmail.com", "saeed2000ao@gmail.com", "sahar.idriss@gmail.com", "saharabdelhadi2005@gmail.com", "saleematfah@hotmail.com", "samer.othmann@gmail.com", "seham@azizcars.com", "shahadwalled@gmail.com", "sharaf3di@gmail.com", "sheikhsaeed.eman@gmail.com", "sima.kanawati@gmail.com", "soos50922@gmail.com", "tareq.72@live.com", "tariqsyk@gmail.com", "waheebsd@gmail.com", "walid.abid2@gmail.com", "zainabj20144@gmail.com", "zeinoba.me@gmail.com"]);
 
 // Dec 10 webinar gift: attendees who stayed 45+ minutes (Zoom report matched to registrations).
 const GIFT_FOLDER = "https://drive.google.com/drive/folders/17tICxDQpDCegWXtA_MG8TXywSW63GLaf?usp=sharing";
@@ -67,6 +73,22 @@ ${btn(link, "ادخل للندوة")}
 <p style="margin:0">أحمد</p>`),
     };
   }
+  if (kind === "replay_absent" || kind === "replay_attended") {
+    const absent = kind === "replay_absent";
+    return {
+      subject: absent ? `فاتتك الندوة؟ هاد التسجيل 🎥` : `تسجيل الندوة 🎥 إذا بدك ترجع لأي جزء`,
+      html: emailShell(`
+<p style="margin:0 0 14px">هلا {{params.FIRST}}،</p>
+<p style="margin:0 0 14px">${absent ? "كنت قايل ما رح ابعت تسجيل. بس كتير ناس قالولي ما لحقوا يحضروا، فقررت افتحه." : "شكراً إنك كنت معنا لايف 🙏 كتير ناس طلبوا التسجيل، فقررت افتحه، وحبيت يكون عندك كمان لترجع لأي جزء بدك ياه."}</p>
+<p style="margin:0 0 14px">الندوة: <strong>${w.title}</strong>، ومنمشي فيها على الأنظمة السبعة يلي بشتغل فيها مع عملائي.</p>
+${btn(REPLAY_URL, "شوف التسجيل")}
+<p style="margin:0 0 14px;text-align:center">رمز الدخول: <strong dir="ltr" style="font-size:18px">${REPLAY_PASS}</strong></p>
+<p style="margin:0 0 14px">جيب ورقة وقلم، ووقّف الفيديو عند كل نظام واكتب جوابك.</p>
+<p style="margin:0 0 14px">وإذا بدك نطبّقهم سوا 14 يوم، برنامج «خبرتك أونلاين» بيبلّش 13 ديسمبر، والتسجيل بينتهي الأحد 13 ديسمبر:<br><a href="https://ahmad-alsakka.com/program" style="color:#b7841f">ahmad-alsakka.com/program</a></p>
+<p style="margin:0 0 14px">أي سؤال، ابعتلي واتساب: <span dir="ltr">+1 647-561-2817</span></p>
+<p style="margin:0">أحمد</p>`),
+    };
+  }
   if (kind === "gift") {
     return {
       subject: `هديتك من الندوة 🎁 بنك الهوكات وورقة العمل`,
@@ -98,6 +120,8 @@ function dueKinds(now: number): Kind[] {
   if (w.meetingUrl && now >= start - 12 * MIN && now < start) due.push("min10");
   if (w.meetingUrl && now >= start && now < start + 20 * MIN) due.push("live");
   if (now >= start + 120 * MIN && now < start + 48 * 60 * MIN) due.push("gift");
+  if (now >= start + 180 * MIN && now < start + 72 * 60 * MIN) due.push("replay_absent");
+  if (now >= REPLAY_ATTENDED_AT && now < REPLAY_ATTENDED_AT + 48 * 60 * MIN) due.push("replay_attended");
   return due;
 }
 
@@ -120,6 +144,8 @@ export async function runWorkshopTick(now = Date.now()) {
       const key = r.email.trim().toLowerCase();
       if (done.has(r.event_id) || seen.has(key)) return false;
       if (kind === "gift" && !GIFT_EMAILS.has(key)) return false;
+      if (kind === "replay_absent" && ATTENDED.has(key)) return false;
+      if (kind === "replay_attended" && !ATTENDED.has(key)) return false;
       seen.add(key);
       return true;
     });
