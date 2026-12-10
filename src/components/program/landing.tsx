@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { trackMetaEvent } from "@/lib/authority-engine/analytics";
-import { CheckoutSheet, ProgramCheckout, openCheckout } from "@/components/program/checkout";
+import { CheckoutPanel, openCheckout } from "@/components/program/checkout";
 import { logos } from "@/components/site/logos";
 
 const p = siteConfig.program;
@@ -532,8 +532,8 @@ export function ProgramLanding() {
       {/* 9. Offer, price and on-site checkout */}
       <section id="checkout" className="relative scroll-mt-6 px-5 py-16 sm:px-8">
         <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.18),transparent)] blur-2xl" />
-        <div className="relative mx-auto w-full max-w-2xl">
-          <div className="mb-8 rounded-[20px] border border-white/10 bg-white/[0.04] p-6 text-center">
+        <div className="relative mx-auto w-full max-w-6xl">
+          <div className="mx-auto mb-8 max-w-2xl rounded-[20px] border border-white/10 bg-white/[0.04] p-6 text-center">
             <p className="text-lg font-bold">كم بيسوى عميل واحد إلك؟</p>
             <div className="mt-4 grid gap-3 text-base text-cream/80 sm:grid-cols-2">
               <p>استشارة محامي بدبي<br /><span className="font-bold text-cream">500 لـ 1,500 درهم</span></p>
@@ -542,7 +542,8 @@ export function ProgramLanding() {
             <p className="mt-4 text-base text-bronze">عميل واحد بيغطي سعر برنامج قد يغيّر مستقبلك</p>
           </div>
 
-          <div className="glow-card glow-card--always rounded-[24px] border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-7 text-center shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-10">
+          <div className="grid items-start gap-8 lg:grid-cols-2">
+          <div className="glow-card glow-card--always rounded-[24px] lg:col-start-1 lg:row-start-1 border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-7 text-center shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-10">
             <p className="text-sm font-semibold text-bronze">الدفعة المؤسِّسة · {p.datesLabel}</p>
             <h2 className="mt-2 text-3xl font-bold text-cream">{p.name}</h2>
             <ul className="mt-6 space-y-2 text-start">
@@ -572,10 +573,13 @@ export function ProgramLanding() {
               </p>
             </div>
 
-            <ProgramCheckout />
           </div>
 
-          <div id="vip" className="mt-8 scroll-mt-6 rounded-[24px] border border-white/15 bg-white/[0.04] p-7 text-center sm:p-10">
+          <div className="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <CheckoutPanel />
+          </div>
+
+          <div id="vip" className="scroll-mt-6 rounded-[24px] lg:col-start-1 lg:row-start-2 border border-white/15 bg-white/[0.04] p-7 text-center sm:p-10">
             <p className="text-sm font-semibold text-bronze">VIP · {p.vipSpots} أماكن بس</p>
             <h3 className="mt-2 text-2xl font-bold text-cream sm:text-3xl">البرنامج + 4 جلسات شخصية معي</h3>
             <p className="mx-auto mt-4 max-w-lg text-base leading-[1.8] text-cream/80">
@@ -583,7 +587,10 @@ export function ProgramLanding() {
             </p>
             <div className="mt-6 font-latin text-6xl font-bold text-cream" dir="ltr">${p.vipPrice}</div>
             <p className="mt-2 text-base text-cream/70">الجلسات لحالها بـ {p.vipPrice}$، يعني البرنامج بيجيك كأنه ببلاش</p>
-            <ProgramCheckout tier="vip" />
+            <button type="button" dir="rtl" onClick={() => openCheckout("vip")} className="btn-shine focus-ring mt-8 inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)]">
+              بدّي VIP · {p.vipPrice}$
+            </button>
+          </div>
           </div>
         </div>
       </section>
@@ -611,7 +618,6 @@ export function ProgramLanding() {
         </div>
       </section>
       <MobileBar />
-      <CheckoutSheet />
     </main>
   );
 }
