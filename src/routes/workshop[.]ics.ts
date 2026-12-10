@@ -12,6 +12,7 @@ export const Route = createFileRoute("/workshop.ics")({
   server: {
     handlers: {
       GET: async () => {
+        if (!w.startIso) return new Response("Not scheduled yet", { status: 404 });
         const start = new Date(w.startIso);
         const end = new Date(start.getTime() + 60 * 60 * 1000);
         const alarm = (min: number) => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:الندوة بتبلش قريب", `TRIGGER:-PT${min}M`, "END:VALARM"];

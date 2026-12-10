@@ -22,24 +22,24 @@ export const siteConfig = {
   },
   workshop: {
     /** Internal key saved with each registration. Change it for every new workshop. */
-    key: "workshop-2026-12-10",
+    key: "workshop-next",
     title: "ليش الأقل خبرة منك معروف أكتر؟",
     subtitle: "والأنظمة السبعة اللي بتخلي الناس تعرف شو بتعمل وليش يختاروك انت",
     /** Fill both when the date is decided, e.g. "السبت 12 كانون الأول" and "8 المسا بتوقيت السعودية". Empty = "الموعد بينعلن قريب". */
-    dateLabel: "الخميس 10 ديسمبر",
-    timeLabel: "8 م بتوقيت السعودية · 9 م بتوقيت الإمارات",
+    dateLabel: "",
+    timeLabel: "",
     /** ISO start time for the calendar button on the thank-you page, e.g. "2026-12-12T17:00:00Z". */
-    startIso: "2026-12-10T17:00:00Z",
+    startIso: "",
     /** Ahmad's WhatsApp number in international format without +, for the "save my number" button. */
     whatsappNumber: "16475612817",
     /** WhatsApp group for registrants (reminders + live link). Empty = hide the join step. */
-    whatsappGroupUrl: "https://chat.whatsapp.com/FLOwYmwHyi29LMKAEHvg8u",
+    whatsappGroupUrl: "",
     /** Zoom (or live) join link. Empty = reminder emails say the link is coming. */
-    meetingUrl: "https://us06web.zoom.us/j/81548067231?pwd=XJVQlcOtXF2y0uVHjfc7Eagopsu9X0.1",
+    meetingUrl: "",
     /** Short invite video (YouTube/Vimeo embed URL or .mp4). Empty = show the photo instead. */
     videoUrl: "https://www.youtube-nocookie.com/embed/CkqLrYHbhOc?rel=0&modestbranding=1&playsinline=1",
     /** Brevo contact list name for this workshop (created automatically if missing). */
-    brevoListName: "ندوة 10 ديسمبر 2026",
+    brevoListName: "قائمة الندوة الجاية",
     /** Sender shown on emails. Must be a verified sender/domain in Brevo. */
     senderName: "أحمد السقا",
     senderEmail: "ahmad@ahmad-alsakka.com",

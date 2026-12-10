@@ -165,11 +165,11 @@ async function drawTicket(canvas: HTMLCanvasElement, name: string) {
   const dy = 1010;
   ctx.font = `700 46px ${FONT}`;
   ctx.fillStyle = CREAM;
-  ctx.fillText(`${w.dateLabel} 2026`, right, dy);
+  ctx.fillText(w.dateLabel ? `${w.dateLabel} 2026` : "الندوة الجاية", right, dy);
   ctx.font = `400 33px ${FONT}`;
   ctx.fillStyle = CREAM;
   const times = ["8 م السعودية · 9 م الإمارات", "7 م مصر · 5 م GMT", "12 الظهر تورنتو ونيويورك"];
-  times.forEach((t, i) => ctx.fillText(t, right, dy + 66 + i * 52));
+  (w.dateLabel ? times : ["الموعد بيوصلك عالإيميل"]).forEach((t, i) => ctx.fillText(t, right, dy + 66 + i * 52));
   ctx.font = `400 30px ${FONT}`;
   ctx.fillStyle = MUTED;
   ctx.fillText("أونلاين بالكامل", right, dy + 66 + times.length * 52 + 10);

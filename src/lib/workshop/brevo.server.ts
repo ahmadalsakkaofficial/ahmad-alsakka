@@ -65,14 +65,14 @@ export async function sendWorkshopConfirmation(p: { name: string; email: string 
 <p style="margin:0 0 14px">هلا ${first} 👋</p>
 <p style="margin:0 0 14px">تم تسجيلك بالندوة: <strong>${esc(w.title)}</strong></p>
 <div style="background:#fff8e8;border-right:4px solid #F5B942;border-radius:10px;padding:14px 16px;margin:0 0 18px">
-<strong>${esc(w.dateLabel)}</strong><br>${esc(w.timeLabel)}<br>ساعة لايف، مجانية
+${w.dateLabel ? `<strong>${esc(w.dateLabel)}</strong><br>${esc(w.timeLabel)}<br>ساعة لايف، مجانية` : `<strong>الموعد الجاي لسا ما انحدد</strong><br>أول ما ينحدد بيوصلك عالإيميل قبل أي حدا<br>ساعة لايف، مجانية`}
 </div>
 ${w.whatsappGroupUrl ? `<div style="background:#e9fbef;border:2px solid #25D366;border-radius:14px;padding:16px;margin:0 0 18px;text-align:center">
 <p style="margin:0 0 6px;font-weight:bold;font-size:17px">أهم شي هلّق: ادخل جروب الواتساب</p>
 <p style="margin:0 0 12px">رابط الندوة والتذكير بينزلوا بالجروب. للإعلانات بس، بلا دردشة، ورقمك ما بيبين لحدا.</p>
 <a href="${w.whatsappGroupUrl}" style="background:#25D366;color:#070707;text-decoration:none;font-weight:bold;padding:13px 26px;border-radius:12px;display:inline-block">ادخل جروب الندوة</a>
 </div>` : ""}
-<p style="margin:0 0 14px">ورابط الدخول كمان رح يوصلك عالإيميل قبل الندوة بيوم، ومرة تانية قبلها بساعة. إذا ما لقيته شيّك عالـ Spam أو Promotions.</p>
+<p style="margin:0 0 14px">ورابط الدخول رح يوصلك عالإيميل قبل الندوة بيوم، ومرة تانية قبلها بساعة. إذا ما لقيته شيّك عالـ Spam أو Promotions.</p>
 ${cal ? `<p style="text-align:center;margin:22px 0"><a href="${cal}" style="background:#F5B942;color:#070707;text-decoration:none;font-weight:bold;padding:13px 26px;border-radius:12px;display:inline-block">حطّها بالكالندر</a></p>` : ""}
 <p style="margin:0 0 14px">انت من أول الناس اللي سجّلوا بأول ندوة بعملها، وهالشي بيعنيلي كتير.</p>
 <p style="margin:0 0 14px">🎟️ <strong>تذكرتك جاهزة باسمك:</strong> نزّلها وحطّها عالستوري واعملي تاغ <span dir="ltr">@ahmad.alsakka.official</span></p>

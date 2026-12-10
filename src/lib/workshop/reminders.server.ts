@@ -2,6 +2,9 @@ import { siteConfig } from "@/config/site";
 import { brevo, emailShell, workshopCalendarUrl } from "./brevo.server";
 
 const w = siteConfig.workshop;
+// The Dec 10 webinar is over and the config now points at the next one (no date yet).
+// Its follow-up emails (gift, replay) keep their own fixed key and start time.
+const DEC10 = { key: "workshop-2026-12-10", startIso: "2026-12-10T17:00:00Z", title: "ليش الأقل خبرة منك معروف أكتر؟" };
 type Kind = "day" | "today" | "hour" | "min10" | "live" | "gift" | "replay_absent" | "replay_attended";
 
 // Dec 10 webinar replay: absent registrants get it right away, attendees on Dec 11 at 9am KSA.
@@ -80,7 +83,7 @@ ${btn(link, "ادخل للندوة")}
       html: emailShell(`
 <p style="margin:0 0 14px">هلا {{params.FIRST}}،</p>
 <p style="margin:0 0 14px">${absent ? "كنت قايل ما رح ابعت تسجيل. بس كتير ناس قالولي ما لحقوا يحضروا، فقررت افتحه." : "شكراً إنك كنت معنا لايف 🙏 كتير ناس طلبوا التسجيل، فقررت افتحه، وحبيت يكون عندك كمان لترجع لأي جزء بدك ياه."}</p>
-<p style="margin:0 0 14px">الندوة: <strong>${w.title}</strong>، ومنمشي فيها على الأنظمة السبعة يلي بشتغل فيها مع عملائي.</p>
+<p style="margin:0 0 14px">الندوة: <strong>${DEC10.title}</strong>، ومنمشي فيها على الأنظمة السبعة يلي بشتغل فيها مع عملائي.</p>
 ${btn(REPLAY_URL, "شوف التسجيل")}
 <p style="margin:0 0 14px;text-align:center">رمز الدخول: <strong dir="ltr" style="font-size:18px">${REPLAY_PASS}</strong></p>
 <p style="margin:0 0 14px">جيب ورقة وقلم، ووقّف الفيديو عند كل نظام واكتب جوابك.</p>
@@ -112,7 +115,7 @@ ${btn(link, "ادخل للندوة")}
 }
 
 function dueKinds(now: number): Kind[] {
-  const start = new Date(w.startIso).getTime();
+  const start = new Date(DEC10.startIso).getTime();
   const due: Kind[] = [];
   if (now >= start - 24 * 60 * MIN && now < start - 90 * MIN) due.push("day");
   if (w.meetingUrl && now >= start - 180 * MIN && now < start - 150 * MIN) due.push("today");
@@ -126,14 +129,13 @@ function dueKinds(now: number): Kind[] {
 }
 
 export async function runWorkshopTick(now = Date.now()) {
-  if (!w.startIso) return { skipped: "no_date" };
   const kinds = dueKinds(now);
   if (!kinds.length) return { due: [] };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: regs, error } = await supabaseAdmin
     .from("workshop_registrations" as never)
     .select("event_id,name,email")
-    .eq("workshop_key" as never, w.key as never);
+    .eq("workshop_key" as never, DEC10.key as never);
   if (error) throw new Error(`load registrations: ${error.message}`);
   const out: Record<string, number> = {};
   for (const kind of kinds) {
@@ -165,7 +167,7 @@ export async function runWorkshopTick(now = Date.now()) {
             replyTo: { email: w.replyToEmail, name: w.senderName },
             subject,
             htmlContent: html,
-            tags: [w.key, `reminder-${kind}`],
+            tags: [DEC10.key, `reminder-${kind}`],
             messageVersions: chunk.map((r) => ({
               to: [{ email: r.email, name: r.name }],
               params: { FIRST: r.name.split(/\s+/)[0] || r.name },
