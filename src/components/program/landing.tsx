@@ -532,9 +532,11 @@ export function ProgramLanding() {
             <li className="rounded-[20px] border border-bronze/40 bg-bronze/10 p-6">
               <span className="text-sm font-bold text-bronze">4 لايفات معي</span>
               <ul className="mt-3 space-y-1.5 text-base text-cream/85">
-                {lives.map((l) => (
-                  <li key={l}>• {l}</li>
-                ))}
+                {WAITLIST ? (
+                  <li>• مواعيدها بتنعلن مع الدفعة الجاية</li>
+                ) : (
+                  lives.map((l) => <li key={l}>• {l}</li>)
+                )}
               </ul>
               <p className="mt-3 text-sm text-cream/60">بشوف فيها شغلك وبصلّحه، وكلها متسجّلة</p>
             </li>
