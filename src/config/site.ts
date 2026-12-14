@@ -53,6 +53,8 @@ export const siteConfig = {
     price: "197",
     /** VIP: the program + 4 one-to-one sessions, 10 places. Sold on the same on-site checkout. */
     vipPrice: "480",
+    /** true = registration is closed: no payment form, the page collects a waitlist. */
+    waitlist: true,
     vipSpots: 10,
     /** The done-for-you service price shown for comparison. */
     servicePrice: "9,000",

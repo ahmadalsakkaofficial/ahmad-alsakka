@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitProgramWaitlist } from "@/lib/program/waitlist.functions";
 import { siteConfig } from "@/config/site";
 import { trackMetaEvent } from "@/lib/authority-engine/analytics";
 import { CheckoutPanel, openCheckout } from "@/components/program/checkout";
 import { logos } from "@/components/site/logos";
 
 const p = siteConfig.program;
+/** Registration closed: the page collects a waitlist instead of payments. */
+const WAITLIST = p.waitlist;
+
+function goToWaitlist() {
+  const el = document.getElementById("checkout");
+  el?.scrollIntoView({ behavior: "auto", block: "start" });
+  setTimeout(() => (document.getElementById("wl-name") as HTMLInputElement | null)?.focus({ preventScroll: true }), 300);
+}
+const buy = (tier?: "vip") => (WAITLIST ? goToWaitlist() : openCheckout(tier));
 
 const stats = [
   { n: "63%", t: "من المرضى بيختاروا دكتور على دكتور تاني بسبب حضوره أونلاين", src: "Doctor.com، 2018" },
@@ -82,7 +93,9 @@ const fits = [
 const notFits = ["بدّك تصير انفلونسر أو تجيب متابعين وبس", "بدّك حدا يعمل الشغل عنك (هاد إله خدمة تانية)"];
 
 const faqs = [
-  { q: "إمتى بيبلش وإمتى بيخلص؟", a: `${p.datesLabel}. واللايفات الأربعة: ${lives.join("، ")}، بوقت المسا حسب توقيت الخليج.` },
+  WAITLIST
+    ? { q: "إمتى الدفعة الجاية؟", a: "لسا ما انحدد الموعد. سجّل بقائمة الانتظار، وأول ما ينحدد بيوصلك الخبر قبل أي حدا." }
+    : { q: "إمتى بيبلش وإمتى بيخلص؟", a: `${p.datesLabel}. واللايفات الأربعة: ${lives.join("، ")}، بوقت المسا حسب توقيت الخليج.` },
   { q: "قديش بدّه وقت باليوم؟", a: "تقريباً ساعة. كل يوم في درس قصير ومهمة وحدة، ويوم التصوير هو الأطول." },
   { q: "إذا فاتني لايف؟", a: "كل لايف بيتسجّل وبيضل عندك، فبتتفرج عليه بعدين." },
   { q: "بحتاج معدات؟", a: "لأ. الموبايل بيكفي، والدليل بيعلّمك الإضاءة والصوت والزاوية بدون معدات." },
@@ -101,11 +114,11 @@ function glowMove(e: React.MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
 
-function BuyButton({ label = `بدّي انضم · ${p.price}$` }: { label?: string }) {
+function BuyButton({ label = WAITLIST ? "سجّل بقائمة الانتظار" : `بدّي انضم · ${p.price}$` }: { label?: string }) {
   return (
     <button
       type="button"
-      onClick={() => openCheckout()}
+      onClick={() => buy()}
       className="btn-shine focus-ring inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] shadow-[0_10px_40px_-10px_rgba(var(--acc),0.8)] transition-transform hover:-translate-y-0.5 sm:w-auto"
     >
       {label}
@@ -167,7 +180,12 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 
 function Ticker() {
   const cd = useCloseCountdown();
-  const items = [
+  const items = WAITLIST ? [
+    "الدفعة الأولى سكّرت",
+    `${p.name} · برنامج لايف 14 يوم`,
+    "الدفعة الجاية: الموعد بينعلن قريب",
+    "سجّل بقائمة الانتظار وبتعرف قبل أي حدا ←",
+  ] : [
     "🔴 التسجيل مفتوح · الدفعة المؤسِّسة",
     `${p.name} · ${p.datesLabel}`,
     cd ? `⏳ التسجيل بينتهي بعد ${cd.d} يوم و${pad2(cd.h)}:${pad2(cd.m)}:${pad2(cd.s)}` : `⏳ التسجيل بينتهي ${p.closesLabel}`,
@@ -182,7 +200,7 @@ function Ticker() {
     </div>
   );
   return (
-    <a href="#checkout" onClick={(e) => { e.preventDefault(); openCheckout(); }} className="ticker block overflow-hidden bg-bronze py-3 text-sm font-bold text-[var(--ws-bg)] sm:text-base" aria-label="سجّل بالبرنامج">
+    <a href="#checkout" onClick={(e) => { e.preventDefault(); buy(); }} className="ticker block overflow-hidden bg-bronze py-3 text-sm font-bold text-[var(--ws-bg)] sm:text-base" aria-label="سجّل بالبرنامج">
       <div className="ticker-track flex w-max">{row}{row}{row}{row}</div>
     </a>
   );
@@ -229,20 +247,81 @@ function MobileBar() {
     <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-bronze/30 bg-[color-mix(in_srgb,var(--ws-bg)_92%,transparent)] px-4 py-3 backdrop-blur transition-transform ${show ? "translate-y-0" : "translate-y-full"}`}>
       <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
         <div className="text-start leading-tight">
-          <p className="font-latin text-2xl font-bold text-bronze" dir="ltr">${p.price}</p>
-          <p className="text-xs text-cream/70">التسجيل بينتهي {p.closesLabel}</p>
+          {WAITLIST ? (
+            <p className="text-base font-bold text-cream">الدفعة الجاية بينعلن موعدها قريب</p>
+          ) : (
+            <>
+              <p className="font-latin text-2xl font-bold text-bronze" dir="ltr">${p.price}</p>
+              <p className="text-xs text-cream/70">التسجيل بينتهي {p.closesLabel}</p>
+            </>
+          )}
         </div>
-        <button type="button" onClick={() => openCheckout()} className="focus-ring rounded-[12px] bg-bronze px-6 py-3 text-base font-bold text-[var(--ws-bg)]">
-          سجّل هلّق
+        <button type="button" onClick={() => buy()} className="focus-ring shrink-0 rounded-[12px] bg-bronze px-6 py-3 text-base font-bold text-[var(--ws-bg)]">
+          {WAITLIST ? "قائمة الانتظار" : "سجّل هلّق"}
         </button>
       </div>
     </div>
   );
 }
 
+function WaitlistForm() {
+  const submit = useServerFn(submitProgramWaitlist);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (name.trim().length < 2) return setError("اكتب اسمك");
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("الإيميل مو صحيح");
+    setBusy(true);
+    const eventId = crypto.randomUUID();
+    try {
+      await submit({ data: { name: name.trim(), email: email.trim(), whatsapp: phone.trim(), landingPageUrl: window.location.origin + window.location.pathname, eventId } });
+      trackMetaEvent("Lead", { content_name: "program-waitlist" }, eventId);
+      setDone(true);
+    } catch {
+      setError("ما انحفظ التسجيل، جرّب مرة تانية");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const input = "focus-ring w-full rounded-[12px] border border-white/15 bg-white/[0.06] px-4 py-3.5 text-base text-cream placeholder:text-cream/40";
+
+  if (done)
+    return (
+      <div className="rounded-[24px] border border-[#5BD38A]/40 bg-[#5BD38A]/10 p-8 text-center">
+        <p className="text-2xl font-bold text-cream">انضفت لقائمة الانتظار ✅</p>
+        <p className="mt-3 text-base leading-[1.8] text-cream/80">أول ما ينحدد موعد الدفعة الجاية بيوصلك الخبر عالإيميل قبل أي حدا</p>
+      </div>
+    );
+
+  return (
+    <form onSubmit={onSubmit} dir="rtl" className="rounded-[24px] border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-7 text-center sm:p-9">
+      <p className="text-sm font-semibold text-bronze">قائمة الانتظار</p>
+      <h3 className="mt-2 text-2xl font-bold text-cream">بدّك تكون أول واحد يعرف؟</h3>
+      <p className="mt-3 text-base leading-[1.8] text-cream/75">سجّل هون، وأول ما تفتح الدفعة الجاية بيوصلك الخبر قبل ما ينعلن</p>
+      <div className="mt-6 space-y-3 text-start">
+        <input id="wl-name" className={input} placeholder="اسمك" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+        <input className={input} placeholder="إيميلك" type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+        <input className={input} placeholder="رقم الواتساب (اختياري)" type="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
+      </div>
+      {error && <p className="mt-3 text-sm font-bold text-[#ff8a8a]">{error}</p>}
+      <button type="submit" disabled={busy} className="btn-shine focus-ring mt-6 inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)] disabled:opacity-60">
+        {busy ? "لحظة…" : "سجّلني بقائمة الانتظار"}
+      </button>
+    </form>
+  );
+}
+
 export function ProgramLanding() {
   useEffect(() => {
-    trackMetaEvent("ViewContent", { content_name: "program-14-days", value: Number(p.price), currency: "USD" });
+    if (!WAITLIST) trackMetaEvent("ViewContent", { content_name: "program-14-days", value: Number(p.price), currency: "USD" });
   }, []);
 
   return (
@@ -262,7 +341,7 @@ export function ProgramLanding() {
             </p>
           </div>
           <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
-            الدفعة المؤسِّسة · برنامج لايف 14 يوم · {p.datesLabel}
+            {WAITLIST ? "الدفعة الأولى سكّرت · سجّل للدفعة الجاية" : <>الدفعة المؤسِّسة · برنامج لايف 14 يوم · {p.datesLabel}</>}
           </p>
           <h1 className="mt-6 text-[2.3rem] leading-[1.35] font-bold text-cream sm:text-[3.6rem] sm:leading-[1.3]">
             ليش الأقل خبرة منك
@@ -544,7 +623,7 @@ export function ProgramLanding() {
 
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 [&>*]:min-w-0">
           <div className="glow-card glow-card--always rounded-[24px] lg:col-start-1 lg:row-start-1 border border-bronze/40 bg-[color-mix(in_srgb,var(--ws-panel)_90%,transparent)] p-7 text-center shadow-[0_30px_80px_-30px_rgba(var(--acc),0.55)] sm:p-10">
-            <p className="text-sm font-semibold text-bronze">الدفعة المؤسِّسة · {p.datesLabel}</p>
+            <p className="text-sm font-semibold text-bronze">{WAITLIST ? "الدفعة الجاية · الموعد بينعلن قريب" : <>الدفعة المؤسِّسة · {p.datesLabel}</>}</p>
             <h2 className="mt-2 text-3xl font-bold text-cream">{p.name}</h2>
             <ul className="mt-6 space-y-2 text-start">
               {[...stackCore, ...bonuses].map((x) => (
@@ -558,6 +637,7 @@ export function ProgramLanding() {
                 <span className="text-cream/60">✓</span>
               </li>
             </ul>
+            {!WAITLIST && (<>
             <div className="mt-5 flex items-center justify-between text-lg font-bold text-cream">
               <span>القيمة كلها</span>
               <span className="font-latin text-cream/60 line-through decoration-bronze/70" dir="ltr">${fmt(stackTotal)}</span>
@@ -572,14 +652,18 @@ export function ProgramLanding() {
                 اعمل مهام أول 7 أيام بالكوميونتي، وإذا ما حسّيت إنه البرنامج مناسب إلك، برجعلك مصاريك كاملة. اطلبها لحد 20 ديسمبر
               </p>
             </div>
+            </>)}
+            {WAITLIST && (
+              <p className="mt-6 text-base leading-[1.8] text-cream/75">السعر وموعد الدفعة الجاية بيوصلوا لقائمة الانتظار قبل ما ينعلنوا لحدا</p>
+            )}
 
           </div>
 
           <div className="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <CheckoutPanel />
+            {WAITLIST ? <WaitlistForm /> : <CheckoutPanel />}
           </div>
 
-          <div id="vip" className="scroll-mt-6 rounded-[24px] lg:col-start-1 lg:row-start-2 border border-white/15 bg-white/[0.04] p-7 text-center sm:p-10">
+          {!WAITLIST && <div id="vip" className="scroll-mt-6 rounded-[24px] lg:col-start-1 lg:row-start-2 border border-white/15 bg-white/[0.04] p-7 text-center sm:p-10">
             <p className="text-sm font-semibold text-bronze">VIP · {p.vipSpots} أماكن بس</p>
             <h3 className="mt-2 text-2xl font-bold text-cream sm:text-3xl">البرنامج + 4 جلسات شخصية معي</h3>
             <p className="mx-auto mt-4 max-w-lg text-base leading-[1.8] text-cream/80">
@@ -587,10 +671,10 @@ export function ProgramLanding() {
             </p>
             <div className="mt-6 font-latin text-6xl font-bold text-cream" dir="ltr">${p.vipPrice}</div>
             <p className="mt-2 text-base text-cream/70">الجلسات لحالها بـ {p.vipPrice}$، يعني البرنامج بيجيك كأنه ببلاش</p>
-            <button type="button" dir="rtl" onClick={() => openCheckout("vip")} className="btn-shine focus-ring mt-8 inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)]">
+            <button type="button" dir="rtl" onClick={() => buy("vip")} className="btn-shine focus-ring mt-8 inline-flex w-full items-center justify-center rounded-[14px] bg-bronze px-8 py-4 text-lg font-bold text-[var(--ws-bg)]">
               بدّي VIP · {p.vipPrice}$
             </button>
-          </div>
+          </div>}
           </div>
         </div>
       </section>
@@ -611,7 +695,7 @@ export function ProgramLanding() {
             <br />
             <span className="text-bronze">إذا إنت ما قلتلها</span>
           </p>
-          <p className="mt-5 text-lg text-cream/75">شوفك يوم 13، ومنفوت 2027 جاهزين</p>
+          <p className="mt-5 text-lg text-cream/75">{WAITLIST ? "سجّل بقائمة الانتظار، وأول ما تفتح الدفعة الجاية بتعرف قبل أي حدا" : "شوفك يوم 13، ومنفوت 2027 جاهزين"}</p>
           <div className="mt-8">
             <BuyButton />
           </div>
