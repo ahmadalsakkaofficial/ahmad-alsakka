@@ -17,3 +17,7 @@ Rules
 - One gold highlight per headline (marker bar behind 1–3 words).
 - Glow = radial gradient of gold at 20–55% opacity behind the subject.
 - Fonts: Thmanyah Serif Display (all Arabic: Light 300, Regular 400, Medium 500, Bold 700, Black 900), Inter for Latin/numbers. Files in public/fonts.
+
+## Logo
+
+Files in public/brand (source: Ahmad's Desktop › AA Official › LOGO- Ahmad Alsakka). On dark: gold mark + cream name (`-Gold`). On light: `-Black`. Minimum widths: horizontal 230px, mobile 128px, mark 20px. In the site use `<BrandLogo />`.

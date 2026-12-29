@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { navLinks, siteConfig } from "@/config/site";
+import { navLinks } from "@/config/site";
+import { BrandLogo } from "./brand-logo";
 import { cn } from "@/lib/utils";
 
 
@@ -46,24 +47,10 @@ export function SiteNav() {
     >
       <nav
         aria-label="التنقل الرئيسي"
-        className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8"
       >
         <a href="#home" className="flex items-center gap-2.5 focus-ring rounded-md">
-          <img
-            src="/images/ahmad-pro-avatar.webp"
-            alt="أحمد السقا"
-            width={36}
-            height={36}
-            className="size-9 rounded-full border border-bronze/40 object-cover"
-          />
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-lg font-bold text-navy">
-              {siteConfig.nameArabic}
-            </span>
-            <span className="font-latin text-[10px] font-semibold tracking-[0.18em] text-bronze uppercase">
-              {siteConfig.brandName}
-            </span>
-          </span>
+          <BrandLogo />
         </a>
 
 

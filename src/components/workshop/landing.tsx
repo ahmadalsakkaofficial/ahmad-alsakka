@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -305,6 +306,7 @@ export function WorkshopLanding() {
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
         <div className={`relative mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-[1.15fr_1fr] ${w.videoUrl ? "items-start" : "items-end"}`}>
           <div className="pb-6 lg:pb-16">
+            <BrandLogo className="mb-6 block" />
             <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-4 py-1.5 text-sm font-medium text-bronze">
               لأصحاب الخبرة: دكاترة، محامين، مستشارين، أصحاب شركات… وموظفين كمان
             </p>

@@ -1,4 +1,5 @@
 import { siteConfig, navLinks } from "@/config/site";
+import { BrandLogo } from "./brand-logo";
 import { InstagramIcon, TikTokIcon, LinkedInIcon, YouTubeIcon } from "./icons";
 
 export function FinalCta() {
@@ -78,14 +79,7 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-background px-5 py-14 sm:px-8">
       <div className="mx-auto grid w-full max-w-5xl gap-10 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-lg font-bold text-navy">
-              {siteConfig.nameArabic}
-            </span>
-            <span className="font-latin text-[10px] font-semibold tracking-[0.18em] text-bronze uppercase">
-              {siteConfig.brandName}
-            </span>
-          </div>
+          <BrandLogo />
           <p className="mt-3 max-w-sm text-base leading-[1.95] text-subtle">
             براند شخصي ونظام محتوى لأصحاب الخبرة العرب
           </p>

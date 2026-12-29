@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { Link } from "@tanstack/react-router";
 import { siteConfig } from "@/config/site";
 
@@ -10,6 +11,7 @@ const points = [
 export function AuditIntro({ onStart }: { onStart: () => void }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-24">
+      <BrandLogo className="mb-6 block" />
       <Link
         to="/"
         className="focus-ring rounded-sm text-sm text-subtle transition-colors hover:text-navy"

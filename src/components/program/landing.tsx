@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitProgramWaitlist } from "@/lib/program/waitlist.functions";
@@ -332,6 +333,7 @@ export function ProgramLanding() {
       <section className="relative px-5 pt-12 pb-12 sm:px-8 sm:pt-16">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(var(--acc),0.28),transparent)] blur-2xl" />
         <div className="relative mx-auto w-full max-w-4xl text-center">
+          <BrandLogo className="mb-8" />
           <div className="mb-5 flex items-center justify-center gap-3">
             <img src="/images/ahmad-pro-avatar.webp" alt="أحمد السقا" className="h-12 w-12 rounded-full border border-bronze/50 object-cover" />
             <p className="text-start text-sm leading-[1.6] text-cream/80 sm:text-base">

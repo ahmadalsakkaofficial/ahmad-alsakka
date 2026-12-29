@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, X } from "lucide-react";
@@ -64,7 +65,7 @@ export function AuthorityEngineLanding() {
     <div className="min-h-screen overflow-x-hidden bg-surface">
       <header className="absolute inset-x-0 top-0 z-20 border-b border-cream/15 text-cream">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <a href="#top" className="flex items-center gap-3"><img src={portrait.url} alt="أحمد السقا" className="size-10 rounded-full border border-bronze object-cover" /><span><strong className="block text-lg font-normal">أحمد السقا</strong><small className="font-latin text-[11px] text-cream/60">THE AUTHORITY ENGINE</small></span></a>
+          <a href="#top" className="focus-ring rounded-md"><BrandLogo /></a>
           <Link to="/" className="text-sm text-cream/70 transition-colors hover:text-bronze">الموقع الرئيسي</Link>
         </div>
       </header>
@@ -118,7 +119,7 @@ export function AuthorityEngineLanding() {
 
         <ApplicationForm />
       </main>
-      <footer className="border-t border-bronze/20 bg-panel px-5 py-8 text-cream"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-sm text-cream/65 sm:flex-row"><p>أحمد السقا، The Authority Engine</p><nav className="flex gap-6"><Link to="/privacy">الخصوصية</Link><Link to="/terms">الشروط</Link><Link to="/">الموقع الرئيسي</Link></nav></div></footer>
+      <footer className="border-t border-bronze/20 bg-panel px-5 py-8 text-cream"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-sm text-cream/65 sm:flex-row"><BrandLogo /><nav className="flex gap-6"><Link to="/privacy">الخصوصية</Link><Link to="/terms">الشروط</Link><Link to="/">الموقع الرئيسي</Link></nav></div></footer>
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-bronze/30 bg-background/95 p-3 backdrop-blur-sm lg:hidden"><Button asChild className="h-12 w-full bg-bronze text-base text-[#070707] hover:bg-bronze/90"><a href="#apply">قدّم طلبك<ArrowLeft /></a></Button></div>
     </div>
   );

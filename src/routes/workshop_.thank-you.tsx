@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/site/brand-logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { siteConfig } from "@/config/site";
 import { WorkshopTicket } from "@/components/workshop/ticket";
@@ -56,6 +57,7 @@ function WorkshopThankYou() {
   return (
     <main className="flex min-h-screen items-center bg-panel px-5 py-16 text-cream">
       <div className="mx-auto w-full max-w-2xl">
+        <BrandLogo className="mb-8" />
         <p className="text-base font-semibold text-bronze">تم التسجيل</p>
         <h1 className="mt-4 text-4xl leading-[1.4] font-bold sm:text-6xl">مكانك محجوز</h1>
         <p className="mt-5 text-lg leading-[1.9] text-cream/75">أهم شي هلّق: ادخل جروب الواتساب</p>
