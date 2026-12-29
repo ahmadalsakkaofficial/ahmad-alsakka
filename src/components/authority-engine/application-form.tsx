@@ -171,7 +171,7 @@ export function ApplicationForm() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {current.options.map((option) => (
                   <Button key={option} type="button" variant="outline" onClick={() => choose(option)}
-                    className={`h-auto min-h-14 justify-between whitespace-normal border-cream/20 px-5 py-3 text-right text-base ${selected === option ? "border-bronze bg-bronze text-[#070707] hover:bg-bronze/90" : "bg-transparent text-[#070707] hover:bg-cream/10 hover:text-cream"}`}>
+                    className={`h-auto min-h-14 justify-between whitespace-normal border-cream/20 px-5 py-3 text-right text-base ${selected === option ? "border-bronze bg-bronze text-[#070707] hover:bg-bronze/90" : "bg-transparent text-cream hover:bg-cream/10 hover:text-cream"}`}>
                     <span>{option}</span>{selected === option ? <Check /> : null}
                   </Button>
                 ))}
